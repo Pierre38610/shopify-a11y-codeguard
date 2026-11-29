@@ -339,6 +339,26 @@
       box-shadow: inset 0 3px 0 0 var(--accent);
     }
 
+    .price-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--ok-bg);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .price-note {
+      margin: 12px 0 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
     .price {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
@@ -405,7 +425,7 @@
             Les widgets overlay n'empechent pas les blocages dans votre DOM : selecteurs de variantes inaccessibles au clavier, tiroirs panier pieges, boutons icones sans <code>aria-label</code>. Nous auditons le parcours d'achat reel au clavier et livrons les correctifs Liquid/CSS sur un theme duplique avec registre horodate.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#tarifs">Voir les tarifs (des 199 EUR)</a>
+            <a class="btn btn-primary" href="#tarifs">Voir les tarifs (des 49 EUR)</a>
             <a class="btn btn-secondary" href="#methode">Comparer overlay vs code Liquid</a>
           </div>
         </div>
@@ -490,9 +510,28 @@
       <div class="container">
         <p class="mono-label">03 / TARIFS</p>
         <h2>Offres fixes et transparentes</h2>
-        <div class="grid-3">
+        <div class="grid-2">
+          <div class="price-card featured">
+            <div>
+              <span class="price-tag">Point d'entree / 48h</span>
+              <h3>Audit Express Clavier + Plan d'Action</h3>
+              <div class="price">49 EUR <span>paiement unique</span></div>
+              <ul>
+                <li>Video clavier 60s sur votre parcours produit et panier reel</li>
+                <li>Rapport DOM complet (Code Theme Liquid vs Apps Tierces)</li>
+                <li>Patch Liquid/CSS prioritaire sur 1 blocage critique inclus</li>
+                <li>100 % creditable si vous passez ensuite au Pack 199 EUR</li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-primary full-width" href="https://buy.stripe.com/4gM6oH12ubsj98o2yqasg03" target="_blank" rel="noopener noreferrer" data-stripe-link="STRIPE_LINK_AUDIT_EXPRESS_49_EUR">Commander l'Audit Express 49 EUR</a>
+              <p class="price-note">Paiement securise Stripe, livraison video + rapport sous 48h.</p>
+            </div>
+          </div>
+
           <div class="price-card">
             <div>
+              <span class="price-tag" style="background: var(--bg-subtle); color: var(--text-secondary);">Intervention complete</span>
               <h3>Pack Correctifs Liquid</h3>
               <div class="price">199 EUR <span>paiement unique</span></div>
               <ul>
@@ -505,7 +544,7 @@
             <a class="btn btn-primary full-width" href="https://buy.stripe.com/aFa00jaD4gMD4S8flcasg00" target="_blank" rel="noopener noreferrer" data-stripe-link="STRIPE_LINK_PACK_FIX_199_EUR">Commander le Pack 199 EUR</a>
           </div>
 
-          <div class="price-card featured">
+          <div class="price-card">
             <div>
               <h3>Suivi &amp; Registre Continu</h3>
               <div class="price">59 EUR <span>/ mois</span></div>
@@ -516,7 +555,7 @@
                 <li>Alertes de regression et correctifs CSS prioritaires</li>
               </ul>
             </div>
-            <a class="btn btn-primary full-width" href="https://buy.stripe.com/cNiaEX26y9kb0BS3Cuasg01" target="_blank" rel="noopener noreferrer" data-stripe-link="STRIPE_LINK_MONITORING_59_EUR_MONTH">Activer le Suivi 59 EUR/mois</a>
+            <a class="btn btn-secondary full-width" href="https://buy.stripe.com/cNiaEX26y9kb0BS3Cuasg01" target="_blank" rel="noopener noreferrer" data-stripe-link="STRIPE_LINK_MONITORING_59_EUR_MONTH">Activer le Suivi 59 EUR/mois</a>
           </div>
 
           <div class="price-card">
