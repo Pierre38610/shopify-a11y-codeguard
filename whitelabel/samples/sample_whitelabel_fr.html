@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audit Technique Accessibilité Clavier (WCAG 2.2 AA) | chien-heureux.fr — Cabinet Exemple Conformité Numérique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF8F5;
+      --bg-linen: #F2EFE9;
+      --bg-surface: #FFFFFF;
+      --border-rule: #DED9CE;
+      --text-ink: #121211;
+      --text-muted: #57554F;
+      --accent: #7A1C1C;
+      --accent-hover: #5f1616;
+      --danger: #7A1C1C;
+      --danger-bg: #FBEAEA;
+      --danger-border: #E5BDBD;
+      --warn: #8A5200;
+      --warn-bg: #FDF4E3;
+      --warn-border: #E8D0A0;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    /* Top Brand Bar */
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .brand-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text-ink);
+    }
+    .brand-contact {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .brand-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .print-btn {
+      appearance: none;
+      background: var(--accent);
+      color: #FAF8F5;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .print-btn:hover { background: var(--accent-hover); }
+    .print-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Asymmetric Editorial Header */
+    .report-header {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-rule);
+      align-items: end;
+    }
+    .eyebrow {
+      margin: 0 0 12px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 4vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--text-ink);
+    }
+    .header-url {
+      margin: 12px 0 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .header-url a {
+      color: var(--text-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .meta-box {
+      background: var(--bg-linen);
+      border: 1px solid var(--border-rule);
+      padding: 16px 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-rule);
+      padding: 4px 0;
+    }
+    .meta-row:last-child { border-bottom: none; }
+    .meta-k { color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .meta-v { color: var(--text-ink); font-weight: 500; text-align: right; }
+
+    .overlay-banner {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 3px solid var(--danger);
+      color: var(--danger);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Sections */
+    .section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border-rule);
+    }
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--text-ink);
+    }
+    .section-sub {
+      margin: 8px 0 0 0;
+      color: var(--text-muted);
+      max-width: 66ch;
+      font-size: 14px;
+    }
+
+    /* Executive Summary Grid */
+    .exec-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .score-card {
+      background: var(--accent);
+      color: #FAF8F5;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 2px;
+    }
+    .score-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+    .score-num {
+      font-family: var(--font-serif);
+      font-size: 64px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      margin: 12px 0 8px;
+    }
+    .score-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .kpi-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border-rule);
+      background: var(--bg-surface);
+    }
+    .kpi-cell {
+      padding: 16px;
+      border-right: 1px solid var(--border-rule);
+    }
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .kpi-lbl {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .split-box {
+      background: var(--bg-linen);
+      border: 1px solid var(--border-rule);
+      padding: 16px 20px;
+    }
+    .split-head {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .split-bar {
+      display: flex;
+      height: 10px;
+      width: 100%;
+      background: var(--border-rule);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .split-bar-theme { background: var(--accent); }
+    .split-bar-apps { background: var(--warn); }
+    .split-legend {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .split-legend strong { font-variant-numeric: tabular-nums; }
+    .split-note {
+      margin: 8px 0 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Visual Proofs */
+    .video-wrap {
+      margin-bottom: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rule);
+      padding: 16px;
+    }
+    .video-wrap video {
+      width: 100%;
+      max-width: 880px;
+      display: block;
+      background: #121211;
+      border: 1px solid var(--border-rule);
+    }
+    .video-caption {
+      margin: 10px 0 0 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .video-caption a { color: var(--text-ink); }
+    .video-print-only { display: none; }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .proof-card {
+      margin: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rule);
+    }
+    .proof-card img {
+      width: 100%;
+      display: block;
+    }
+    .proof-card figcaption {
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-linen);
+      border-top: 1px solid var(--border-rule);
+    }
+
+    /* Issues Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rule);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--bg-linen);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-rule);
+    }
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border-rule);
+      vertical-align: top;
+      font-size: 14px;
+    }
+    tr:last-child td { border-bottom: none; }
+    .issue-title { font-weight: 600; color: var(--text-ink); margin-bottom: 4px; }
+    .issue-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+    .selector-chip {
+      display: inline-block;
+      padding: 2px 6px;
+      background: var(--bg-linen);
+      border: 1px solid var(--border-rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-ink);
+      word-break: break-all;
+    }
+    .mono-cell {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .fix-cell { font-size: 13px; color: var(--text-ink); max-width: 300px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .sev-critical { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .sev-major { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .sev-minor { background: var(--bg-linen); color: var(--text-muted); border: 1px solid var(--border-rule); }
+    .badge-theme { background: #E9F1ED; color: var(--accent); border: 1px solid #C3D6CC; font-weight: 500; }
+    .badge-app { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); font-weight: 500; }
+
+    /* Diff & Tickets */
+    .diff-block, .ticket-block {
+      margin: 0;
+      padding: 18px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rule);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .ticket-block { white-space: pre-wrap; margin-bottom: 12px; }
+    .diff-meta { display: block; color: var(--text-muted); font-weight: 600; }
+    .diff-add { display: block; background: #EDF5F0; color: #15422E; }
+    .diff-del { display: block; background: #FBEAEA; color: #7A1C1C; }
+    .diff-ctx { display: block; color: var(--text-ink); }
+
+    /* Footer */
+    .report-footer {
+      padding-top: 28px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .footer-meta {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-rule);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    @media (max-width: 860px) {
+      .report-header { grid-template-columns: 1fr; }
+      .exec-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #121211 !important;
+        font-size: 11pt;
+      }
+      .page-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+      .brand-actions, .print-btn, .video-wrap video, .video-caption {
+        display: none !important;
+      }
+      .video-print-only {
+        display: block !important;
+        font-family: var(--font-mono);
+        font-size: 9pt;
+        color: var(--text-muted);
+        padding: 8px 10px;
+        border: 1px solid var(--border-rule);
+      }
+      .section {
+        padding: 18px 0;
+      }
+      .score-card {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .proof-card, .split-box, .meta-box, tr, .diff-block {
+        break-inside: avoid;
+      }
+      .page-break-before {
+        page-break-before: always;
+        break-before: page;
+      }
+      a { text-decoration: none; color: #121211; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="brand-bar">
+      <div class="brand-identity">
+        <div class="brand-name">Cabinet Exemple Conformité Numérique</div>
+        <div class="brand-contact">Contact cabinet: contact@cabinet-exemple.fr</div>
+      </div>
+      <div class="brand-actions">
+        <button type="button" class="print-btn" onclick="window.print()">Exporter / Imprimer en PDF</button>
+      </div>
+    </div>
+
+    <header class="report-header">
+      <div>
+        <p class="eyebrow">00 / RAPPORT TECHNIQUE CONFIDENTIEL — WCAG 2.2 AA</p>
+        <h1>chien-heureux.fr</h1>
+        <p class="header-url">Boutique auditée : <a href="https://www.chien-heureux.fr/" target="_blank" rel="noopener noreferrer">https://www.chien-heureux.fr/</a></p>
+      </div>
+      <div class="meta-box">
+        <div class="meta-row"><span class="meta-k">Préparé par</span><span class="meta-v">Cabinet Exemple Conformité Numérique</span></div>
+        <div class="meta-row"><span class="meta-k">Date de contrôle</span><span class="meta-v">23/11/2026</span></div>
+        <div class="meta-row"><span class="meta-k">Empreinte registre</span><span class="meta-v">d70b9e18cfedee35</span></div>
+        <div class="meta-row"><span class="meta-k">Widget overlay détecté</span><span class="meta-v">Avada</span></div>
+      </div>
+    </header>
+
+    <div class="overlay-banner"><strong>Constat technique :</strong> Un widget overlay (<strong>Avada</strong>) est chargé sur cette boutique, mais <strong>2 blocage(s) critique(s)</strong> et <strong>3 défaut(s) majeur(s)</strong> subsistent lors d'un parcours d'achat exécuté uniquement au clavier.</div>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">01 / Synthèse exécutive</h2>
+        <p class="section-sub">Vue chiffrée des blocages clavier détectés et répartition des responsabilités techniques (thème Liquid vs applications tierces).</p>
+      </div>
+      <div class="exec-grid">
+        <div class="score-card">
+          <div class="score-label">Indice technique clavier</div>
+          <div class="score-num">52</div>
+          <div class="score-sub">sur 100 (pénalisé par sévérité)</div>
+        </div>
+        <div class="kpi-panel">
+          <div class="kpi-strip">
+            <div class="kpi-cell"><div class="kpi-val">6</div><div class="kpi-lbl">Anomalies détectées</div></div>
+            <div class="kpi-cell"><div class="kpi-val" style="color:var(--danger);">2</div><div class="kpi-lbl">Blocages critiques</div></div>
+            <div class="kpi-cell"><div class="kpi-val" style="color:var(--accent);">6</div><div class="kpi-lbl">Code Thème Liquid</div></div>
+            <div class="kpi-cell"><div class="kpi-val" style="color:var(--warn);">0</div><div class="kpi-lbl">Apps Tierces</div></div>
+          </div>
+          <div class="split-box">
+            <div class="split-head">Répartition des correctifs à prévoir</div>
+            <div class="split-bar">
+              <div class="split-bar-theme" style="width:100%;"></div>
+              <div class="split-bar-apps" style="width:0%;"></div>
+            </div>
+            <div class="split-legend">
+              <span>Code Thème Liquid (corrigeable directement par l’équipe web) : <strong>6 (100%)</strong></span>
+              <span>Applications Tierces (ticket éditeur requis) : <strong>0 (0%)</strong></span>
+            </div>
+            <p class="split-note">Cette séparation permet d’agir immédiatement sur le thème Shopify sans attendre la feuille de route des éditeurs d’apps externes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">02 / Preuves visuelles & enregistrement clavier</h2>
+      </div>
+      <div class="video-wrap">
+              <video controls preload="metadata" src="../../data/audits/chien-heureux.fr/proof_clip.webm"></video>
+              <p class="video-caption">Capture vidéo du parcours clavier (Tab / Shift+Tab / Échap) : <a href="../../data/audits/chien-heureux.fr/proof_clip.webm" download>Télécharger la preuve vidéo (.webm)</a></p>
+              <p class="video-print-only">Preuve vidéo jointe au dossier numérique (fichier proof_clip.webm). Non lisible sur support papier.</p>
+            </div>
+      <div class="proof-grid">
+      <figure class="proof-card">
+        <img src="../../data/audits/chien-heureux.fr/proof_screenshots/01_homepage_skip_focus.png" alt="Capture de preuve 01_homepage_skip_focus.png" />
+        <figcaption>01_homepage_skip_focus.png</figcaption>
+      </figure>
+
+      <figure class="proof-card">
+        <img src="../../data/audits/chien-heureux.fr/proof_screenshots/02_product_variants_cta.png" alt="Capture de preuve 02_product_variants_cta.png" />
+        <figcaption>02_product_variants_cta.png</figcaption>
+      </figure></div>
+    </section>
+
+    <section class="section page-break-before">
+      <div class="section-head">
+        <h2 class="section-title">03 / Tableau détaillé WCAG 2.2 AA & recommandations</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sévérité</th>
+              <th>Constat & sélecteur DOM</th>
+              <th>Origine</th>
+              <th>Critère WCAG</th>
+              <th>Recommandation technique</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+      <tr>
+        <td><span class="badge sev-minor">MINEUR</span></td>
+        <td>
+          <div class="issue-title">Aucun titre principal &lt;h1&gt; sur la page</div>
+          <div class="issue-desc">La hiérarchie de titres est absente ou dupliquée sur la page d’accueil.</div>
+          <code class="selector-chip">h1</code>
+        </td>
+        <td><span class="badge badge-theme">Thème Liquid</span></td>
+        <td class="mono-cell">1.3.1 Info and Relationships</td>
+        <td class="fix-cell">Conserver un unique &lt;h1&gt; sémantique par page dans le template Liquid.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-major">MAJEUR</span></td>
+        <td>
+          <div class="issue-title">Lien &quot;Skip to content&quot; invisible au focus clavier</div>
+          <div class="issue-desc">Lors des premières pressions de Tab, aucun lien visible ne permet de sauter le menu de navigation.</div>
+          <code class="selector-chip">body &gt; a:first-child</code>
+        </td>
+        <td><span class="badge badge-theme">Thème Liquid</span></td>
+        <td class="mono-cell">2.4.1 Bypass Blocks</td>
+        <td class="fix-cell">Injecter un lien .a11y-skip-link visible au :focus-visible juste après &lt;body&gt; dans layout/theme.liquid.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-critical">CRITIQUE</span></td>
+        <td>
+          <div class="issue-title">Focus clavier invisible sur 5 élément(s) interactif(s)</div>
+          <div class="issue-desc">Lors de la navigation au clavier (Tab), aucun contour visible (outline/box-shadow) n’indique l’élément actif (ex: a.header__heading-link).</div>
+          <code class="selector-chip">a.header__heading-link</code>
+        </td>
+        <td><span class="badge badge-theme">Thème Liquid</span></td>
+        <td class="mono-cell">2.4.7 Focus Visible</td>
+        <td class="fix-cell">Ajouter une règle :focus-visible haute visibilité dans assets/a11y-fixes.css.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-major">MAJEUR</span></td>
+        <td>
+          <div class="issue-title">2 image(s) produit sans attribut alt descriptif</div>
+          <div class="issue-desc">Des visuels produit ont un attribut alt vide, absent ou égal à un nom de fichier.</div>
+          <code class="selector-chip">main img</code>
+        </td>
+        <td><span class="badge badge-theme">Thème Liquid</span></td>
+        <td class="mono-cell">1.1.1 Non-text Content</td>
+        <td class="fix-cell">Renseigner les textes alt via l’API Shopify write_products ou le template Liquid.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-major">MAJEUR</span></td>
+        <td>
+          <div class="issue-title">Contraste texte/arrière-plan insuffisant (WCAG AA)</div>
+          <div class="issue-desc">Le ratio de contraste mesuré sur cet élément est inférieur au seuil minimal WCAG 2.2 AA (4.5:1 pour le texte courant).</div>
+          <code class="selector-chip">.breadcrumbs__link[href=&quot;/&quot;]</code>
+        </td>
+        <td><span class="badge badge-theme">Thème Liquid</span></td>
+        <td class="mono-cell">wcag2aa, wcag143</td>
+        <td class="fix-cell">Assombrir la couleur de texte ou éclaircir le fond de &quot;.breadcrumbs__link[href=&quot;/&quot;]&quot; pour atteindre au minimum 4.5:1.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-critical">CRITIQUE</span></td>
+        <td>
+          <div class="issue-title">Image sans attribut alt (texte alternatif)</div>
+          <div class="issue-desc">Une balise &lt;img&gt; ne comporte ni attribut alt descriptif, ni alt=&quot;&quot; si l’image est purement décorative.</div>
+          <code class="selector-chip">#headerFlagMainImage</code>
+        </td>
+        <td><span class="badge badge-theme">Thème Liquid</span></td>
+        <td class="mono-cell">wcag2a, wcag111</td>
+        <td class="fix-cell">Ajouter un attribut alt descriptif (ou alt=&quot;&quot; si décoratif) sur &quot;#headerFlagMainImage&quot; dans le template Liquid.</td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    
+
+    <section class="section page-break-before">
+      <div class="section-head">
+        <h2 class="section-title">Annexe / Diff Liquid & CSS prêt à transmettre à l’équipe web</h2>
+        <p class="section-sub">Extraits correctifs indicatifs ciblant les sélecteurs relevés sur le thème Shopify. À appliquer et valider sur un thème dupliqué avant publication.</p>
+      </div>
+      <pre class="diff-block"><span class="diff-meta">--- a/layout/theme.liquid</span>
+<span class="diff-meta">+++ b/layout/theme.liquid</span>
+<span class="diff-meta">@@ -18,4 +18,7 @@</span>
+<span class="diff-ctx">   &lt;body class=&quot;gradient&quot;&gt;</span>
+<span class="diff-add">+    &lt;a class=&quot;a11y-skip-link&quot; href=&quot;#MainContent&quot;&gt;</span>
+<span class="diff-add">+      Aller au contenu principal</span>
+<span class="diff-add">+    &lt;/a&gt;</span>
+<span class="diff-ctx">     {% sections 'header-group' %}</span>
+<span class="diff-ctx"></span>
+<span class="diff-meta">--- a/assets/a11y-fixes.css</span>
+<span class="diff-meta">+++ b/assets/a11y-fixes.css</span>
+<span class="diff-meta">@@ -1,3 +1,28 @@</span>
+<span class="diff-add">+.a11y-skip-link {</span>
+<span class="diff-add">+  position: absolute;</span>
+<span class="diff-add">+  left: -9999px;</span>
+<span class="diff-add">+  top: 8px;</span>
+<span class="diff-add">+  z-index: 9999;</span>
+<span class="diff-add">+  padding: 10px 16px;</span>
+<span class="diff-add">+  background: #121211;</span>
+<span class="diff-add">+  color: #FAF8F5;</span>
+<span class="diff-add">+  text-decoration: underline;</span>
+<span class="diff-add">+}</span>
+<span class="diff-add">+.a11y-skip-link:focus-visible {</span>
+<span class="diff-add">+  left: 12px;</span>
+<span class="diff-add">+}</span>
+<span class="diff-add">+a.header__heading-link:focus-visible,</span>
+<span class="diff-ctx">a:focus-visible,</span>
+<span class="diff-add">+button:focus-visible,</span>
+<span class="diff-add">+input:focus-visible,</span>
+<span class="diff-add">+select:focus-visible,</span>
+<span class="diff-add">+summary:focus-visible {</span>
+<span class="diff-add">+  outline: 2px solid #121211 !important;</span>
+<span class="diff-add">+  outline-offset: 2px !important;</span>
+<span class="diff-add">+}</span>
+<span class="diff-ctx"></span>
+<span class="diff-meta">--- a/snippets/card-product.liquid</span>
+<span class="diff-meta">+++ b/snippets/card-product.liquid</span>
+<span class="diff-meta">@@ -28,3 +28,3 @@</span>
+<span class="diff-del">-  &lt;img src=&quot;{{ featured_media | image_url: width: 800 }}&quot; loading=&quot;lazy&quot;&gt;</span>
+<span class="diff-add">+  &lt;img src=&quot;{{ featured_media | image_url: width: 800 }}&quot;</span>
+<span class="diff-add">+       alt=&quot;{{ featured_media.alt | default: card_product.title | escape }}&quot;</span>
+<span class="diff-add">+       loading=&quot;lazy&quot;&gt;</span>
+<span class="diff-ctx"></span>
+<span class="diff-meta">--- a/sections/main-page.liquid</span>
+<span class="diff-meta">+++ b/sections/main-page.liquid</span>
+<span class="diff-meta">@@ -4,3 +4,3 @@</span>
+<span class="diff-del">-  &lt;div class=&quot;hero-title&quot;&gt;{{ section.settings.heading | escape }}&lt;/div&gt;</span>
+<span class="diff-add">+  &lt;h1 class=&quot;hero-title&quot;&gt;{{ section.settings.heading | escape }}&lt;/h1&gt;</span></pre>
+    </section>
+
+    <footer class="report-footer">
+      <div><strong>Cadre méthodologique et limites :</strong> Ce rapport technique a été établi par Cabinet Exemple Conformité Numérique (contact@cabinet-exemple.fr). Il couvre un contrôle automatisé de navigation clavier et d’analyse DOM selon les critères techniques WCAG 2.2 AA. Il constitue une pièce technique documentée au sein d’une mission d’accompagnement, mais ne constitue pas un certificat de conformité juridique totale (EAA / RGAA) et ne remplace pas un audit manuel complet des contenus éditoriaux et médias.</div>
+      <div class="footer-meta">
+        <span>Document confidentiel établi pour chien-heureux.fr</span>
+        <span>Cabinet Exemple Conformité Numérique — contact@cabinet-exemple.fr</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

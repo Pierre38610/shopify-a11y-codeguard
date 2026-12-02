@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BFSG / Overlay Keyboard Check — Shopify WCAG 2.2 AA Diagnostic</title>
+  <meta name="description" content="Reproducible 30-second WCAG 2.2 AA keyboard and DOM diagnostic for Shopify stores. Separates Theme Liquid defects from 3rd-party apps and overlays.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F4F3EE;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #ECEAE3;
+      --border-default: #DCDAD2;
+      --border-strong: #B8B5AA;
+      --text-primary: #141413;
+      --text-secondary: #63625C;
+      --text-muted: #76746C;
+      --accent: #E84A1B;
+      --accent-hover: #CC3D12;
+      --success-fg: #15803D;
+      --success-bg: #DCFCE7;
+      --warn-fg: #B45309;
+      --warn-bg: #FEF3C7;
+      --error-fg: #B91C1C;
+      --error-bg: #FEE2E2;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 6px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-dry: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    /* Skip link for our own WCAG 2.2 AA compliance */
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      z-index: 1000;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font: 500 13px/1 var(--font-mono);
+      text-decoration: none;
+      transition: top 110ms var(--ease-dry);
+    }
+    .skip-link:focus-visible {
+      top: 12px;
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Layout Container */
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Utility Bar */
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-default);
+    }
+    .topbar-inner {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+    .brand-square {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .brand-divider {
+      color: var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .spec-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      padding: 2px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 110ms var(--ease-dry), color 110ms var(--ease-dry);
+    }
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+    }
+
+    /* Main vertical rhythm */
+    main {
+      padding: 32px 0 64px;
+    }
+    .section-block {
+      margin-top: 48px;
+    }
+    .section-block:first-child {
+      margin-top: 0;
+    }
+
+    /* Section Header */
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      max-width: 24ch;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    .lead-copy {
+      margin: 0 0 24px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 62ch;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+    }
+    .panel-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .panel-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .panel-body {
+      padding: 20px;
+    }
+
+    /* Section 1 Workbench Grid */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .field-hint {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--text-muted);
+    }
+    .input-text {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-primary);
+      transition: border-color 110ms var(--ease-dry), background-color 110ms var(--ease-dry);
+    }
+    .input-text::placeholder {
+      color: var(--text-muted);
+    }
+    .input-text:hover {
+      border-color: var(--border-strong);
+    }
+    .input-text:focus {
+      background: var(--bg-surface);
+      border-color: var(--text-primary);
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .input-text[aria-invalid="true"] {
+      border-color: var(--error-fg);
+      background: #FFF9F9;
+    }
+    .field-error {
+      font-size: 12px;
+      color: var(--error-fg);
+      min-height: 16px;
+      margin: 0;
+      display: none;
+    }
+    .field-error.visible {
+      display: block;
+    }
+
+    /* Segmented radio group for report language */
+    .radio-segment {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .radio-option {
+      position: relative;
+    }
+    .radio-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .radio-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: border-color 110ms var(--ease-dry), background-color 110ms var(--ease-dry), color 110ms var(--ease-dry);
+    }
+    .radio-option label:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .radio-option input:checked + label {
+      background: var(--bg-surface);
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .radio-option input:focus-visible + label {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Checkbox */
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checkbox-text {
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    /* Honeypot field (hidden from humans, present for bots) */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 110ms var(--ease-dry);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-primary:active {
+      background: #B8350E;
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 110ms var(--ease-dry), border-color 110ms var(--ease-dry);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--text-primary);
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .form-meta-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Submission Output / Fallback Box */
+    .result-box {
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      display: none;
+    }
+    .result-box.visible {
+      display: block;
+    }
+    .result-box.is-success {
+      border-color: var(--success-fg);
+      background: #F4FBF6;
+    }
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .result-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--success-bg);
+      color: var(--success-fg);
+    }
+    .result-desc {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .payload-pre {
+      margin: 0 0 12px;
+      padding: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Right column Spec List */
+    .spec-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .spec-item {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-default);
+    }
+    .spec-item:last-child {
+      border-bottom: 0;
+    }
+    .spec-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding-top: 1px;
+    }
+    .spec-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .spec-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .wcag-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      padding: 2px 5px;
+      white-space: nowrap;
+    }
+    .spec-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .notice-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .notice-box strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Section 2: KPI Strip & Live Sample Trace */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      border-bottom: 0;
+    }
+    .kpi-cell {
+      padding: 16px;
+      border-right: 1px solid var(--border-default);
+    }
+    .kpi-cell:last-child {
+      border-right: 0;
+    }
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin: 0 0 6px;
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 4px 0 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      vertical-align: middle;
+    }
+    .badge-crit {
+      background: var(--error-bg);
+      color: var(--error-fg);
+    }
+    .badge-major {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+    }
+    .badge-ok {
+      background: var(--success-bg);
+      color: var(--success-fg);
+    }
+    .badge-neutral {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-default);
+    }
+
+    /* Tabs */
+    .trace-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 16px;
+      background: var(--bg-canvas);
+      border-top: 1px solid var(--border-default);
+      border-bottom: 1px solid var(--border-default);
+      overflow-x: auto;
+    }
+    .tablist {
+      display: flex;
+      gap: 4px;
+    }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 110ms var(--ease-dry), border-color 110ms var(--ease-dry);
+    }
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--text-primary);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+    .sample-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      padding: 8px 0;
+    }
+    .tab-panel {
+      padding: 0;
+    }
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.data-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    table.data-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-default);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-default);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+    table.data-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.data-table tr:hover td {
+      background: #FAF9F6;
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .code-inline {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg-subtle);
+      padding: 1px 5px;
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* Diff viewer */
+    .diff-container {
+      padding: 16px;
+      background: #FAF9F5;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+    .diff-file-bar {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-bottom: 0;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .diff-pre {
+      margin: 0;
+      padding: 12px 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    .diff-line {
+      display: block;
+      padding: 0 12px;
+      white-space: pre;
+    }
+    .diff-del {
+      background: #FEE2E2;
+      color: #7F1D1D;
+    }
+    .diff-add {
+      background: #DCFCE7;
+      color: #14532D;
+    }
+    .diff-hunk {
+      color: var(--text-muted);
+      background: var(--bg-canvas);
+      padding-top: 2px;
+      padding-bottom: 2px;
+    }
+
+    /* Section 3: Direct Conversion Gateway */
+    .gateway-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .offer-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .offer-card.is-featured {
+      border-color: var(--text-primary);
+    }
+    .offer-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-default);
+      padding-bottom: 14px;
+    }
+    .offer-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+    .offer-price {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .offer-price-unit {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+    .offer-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .offer-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .offer-list li {
+      font-size: 13px;
+      color: var(--text-primary);
+      padding-left: 16px;
+      position: relative;
+    }
+    .offer-list li::before {
+      content: "/";
+      position: absolute;
+      left: 0;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .offer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-default);
+    }
+    .offer-sla {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      padding: 24px 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-legal {
+      font-size: 12px;
+      color: var(--text-secondary);
+      max-width: 68ch;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .footer-meta a {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .workbench-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kpi-cell:nth-child(2) {
+        border-right: 0;
+      }
+      .kpi-cell:nth-child(1),
+      .kpi-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-default);
+      }
+      .gateway-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell {
+        padding: 0 16px;
+      }
+      main {
+        padding: 24px 0 48px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .spec-pill,
+      .brand-divider,
+      .brand-sub {
+        display: none;
+      }
+      .topbar-inner {
+        flex-wrap: nowrap;
+      }
+      .kpi-val {
+        font-size: 20px;
+      }
+      .panel-body {
+        padding: 16px;
+      }
+      .offer-card {
+        padding: 18px;
+      }
+      .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-primary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark">
+          <span class="brand-square" aria-hidden="true"></span>
+          SIGNALCRAFT // A11Y CODEGUARD
+        </span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-sub" data-i18n="topbar_sub">BFSG &amp; OVERLAY KEYBOARD CHECK</span>
+      </div>
+      <div class="topbar-controls">
+        <span class="spec-pill">WCAG 2.2 AA // PLAYWRIGHT</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="de" aria-pressed="false">DE</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell">
+    <!-- SECTION 1: FREE 30S KEYBOARD CHECK -->
+    <section class="section-block" aria-labelledby="hero-heading">
+      <p class="section-kicker" data-i18n="hero_kicker">01 // REPRODUCIBLE SHOPIFY KEYBOARD DIAGNOSTIC</p>
+      <h1 id="hero-heading" data-i18n="hero_title">Check if your Shopify store passes real keyboard navigation.</h1>
+      <p class="lead-copy" data-i18n="hero_lead">
+        Accessibility overlays rarely fix DOM keyboard traps, non-focusable product variants, or unlabelled header buttons. Submit your store URL for a free 30-second Playwright + axe-core keyboard trace separating Theme Liquid defects from 3rd-party apps.
+      </p>
+
+      <div class="workbench-grid">
+        <!-- Left: Request Form -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title" data-i18n="form_panel_title">FREE 30S KEYBOARD CHECK</h2>
+            <span class="panel-meta" data-i18n="form_panel_meta">OUTPUT: HTML + WEBM + JSON</span>
+          </div>
+          <div class="panel-body">
+            <form id="scan-form" class="form-grid" novalidate>
+              <!-- Anti-spam honeypot -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="company_website">Leave this field empty</label>
+                <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="store-url">
+                  <span data-i18n="label_url">SHOPIFY STORE URL</span>
+                  <span class="field-hint" data-i18n="hint_url">https://yourstore.de</span>
+                </label>
+                <input
+                  id="store-url"
+                  name="store_url"
+                  type="url"
+                  class="input-text"
+                  placeholder="https://example-shop.de"
+                  autocomplete="url"
+                  required
+                >
+                <p id="error-url" class="field-error" role="alert"></p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="work-email">
+                  <span data-i18n="label_email">WORK EMAIL</span>
+                  <span class="field-hint" data-i18n="hint_email">Where to send the trace</span>
+                </label>
+                <input
+                  id="work-email"
+                  name="email"
+                  type="email"
+                  class="input-text"
+                  placeholder="name@company.de"
+                  autocomplete="email"
+                  required
+                >
+                <p id="error-email" class="field-error" role="alert"></p>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" id="report-lang-label" data-i18n="label_report_lang">REPORT LANGUAGE</span>
+                <div class="radio-segment" role="radiogroup" aria-labelledby="report-lang-label">
+                  <div class="radio-option">
+                    <input type="radio" id="rlang-de" name="report_lang" value="de">
+                    <label for="rlang-de">DE (Deutsch)</label>
+                  </div>
+                  <div class="radio-option">
+                    <input type="radio" id="rlang-en" name="report_lang" value="en" checked>
+                    <label for="rlang-en">EN (English)</label>
+                  </div>
+                  <div class="radio-option">
+                    <input type="radio" id="rlang-fr" name="report_lang" value="fr">
+                    <label for="rlang-fr">FR (Francais)</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="checkbox-row" for="confirm-owner">
+                  <input type="checkbox" id="confirm-owner" name="confirm_owner" required>
+                  <span class="checkbox-text" data-i18n="label_confirm">
+                    I manage or audit this Shopify store and request a read-only public storefront keyboard trace.
+                  </span>
+                </label>
+                <p id="error-confirm" class="field-error" role="alert"></p>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="submit-btn" class="btn-primary" data-i18n="btn_submit">
+                  Run Free Keyboard Check
+                </button>
+                <span class="form-meta-note" data-i18n="form_sla">Read-only scan. No theme access required.</span>
+              </div>
+            </form>
+
+            <!-- Output / Fallback Panel -->
+            <div id="result-box" class="result-box" aria-live="polite">
+              <div class="result-header">
+                <span id="result-status" class="result-status">READY</span>
+                <span id="result-mode" class="panel-meta">DIRECT DISPATCH</span>
+              </div>
+              <p id="result-desc" class="result-desc"></p>
+              <pre id="result-payload" class="payload-pre"></pre>
+              <div class="result-actions">
+                <a id="mailto-link" href="#" class="btn-primary" data-i18n="btn_mailto">Open Pre-Filled Email</a>
+                <button type="button" id="copy-btn" class="btn-secondary" data-i18n="btn_copy">Copy Request</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Automated Diagnostic Spec -->
+        <div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title" data-i18n="spec_panel_title">DIAGNOSTIC PROTOCOL (5 CHECKS)</h2>
+              <span class="panel-meta">HEADLESS CHROMIUM</span>
+            </div>
+            <ul class="spec-list">
+              <li class="spec-item">
+                <span class="spec-num">01</span>
+                <div>
+                  <div class="spec-title-row">
+                    <span class="spec-name" data-i18n="spec1_title">Skip Link &amp; Tab Focus Visibility</span>
+                    <span class="wcag-tag">2.4.1 / 2.4.7</span>
+                  </div>
+                  <p class="spec-desc" data-i18n="spec1_desc">Tests first 10 Tab stops for visible outline/box-shadow and working Skip-to-Content link.</p>
+                </div>
+              </li>
+              <li class="spec-item">
+                <span class="spec-num">02</span>
+                <div>
+                  <div class="spec-title-row">
+                    <span class="spec-name" data-i18n="spec2_title">Overlay &amp; Popup Escape Trap</span>
+                    <span class="wcag-tag">2.1.2</span>
+                  </div>
+                  <p class="spec-desc" data-i18n="spec2_desc">Detects active widgets (Avada, accessiBe, UserWay, EqualWeb) and verifies Escape dismissal on modals.</p>
+                </div>
+              </li>
+              <li class="spec-item">
+                <span class="spec-num">03</span>
+                <div>
+                  <div class="spec-title-row">
+                    <span class="spec-name" data-i18n="spec3_title">Product Variant Keyboard Access</span>
+                    <span class="wcag-tag">2.1.1</span>
+                  </div>
+                  <p class="spec-desc" data-i18n="spec3_desc">Flags size/color swatches rendered as non-focusable div/span elements without tabindex or native inputs.</p>
+                </div>
+              </li>
+              <li class="spec-item">
+                <span class="spec-num">04</span>
+                <div>
+                  <div class="spec-title-row">
+                    <span class="spec-name" data-i18n="spec4_title">Header Icons &amp; CTA Contrast</span>
+                    <span class="wcag-tag">4.1.2 / 1.4.3</span>
+                  </div>
+                  <p class="spec-desc" data-i18n="spec4_desc">Checks SVG-only buttons for aria-label and computes real Add-to-Cart contrast against 4.5:1 threshold.</p>
+                </div>
+              </li>
+              <li class="spec-item">
+                <span class="spec-num">05</span>
+                <div>
+                  <div class="spec-title-row">
+                    <span class="spec-name" data-i18n="spec5_title">Theme Liquid vs 3rd-Party Attribution</span>
+                    <span class="wcag-tag">SOURCE MAP</span>
+                  </div>
+                  <p class="spec-desc" data-i18n="spec5_desc">Separates issues you can patch directly in Shopify Liquid from script injections owned by third-party apps.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="notice-box" data-i18n="legal_box">
+            <strong>Technical scope notice:</strong> This tool runs an automated WCAG 2.2 AA keyboard and DOM diagnostic. It does not constitute legal advice and does not guarantee legal immunity or full BFSG / EAA / ADA compliance.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LIVE SAMPLE TRACE -->
+    <section class="section-block" aria-labelledby="sample-heading">
+      <p class="section-kicker" data-i18n="sample_kicker">02 // LIVE SAMPLE TRACE (ANONYMIZED REAL AUDIT)</p>
+      <h2 id="sample-heading" data-i18n="sample_title">Store with Overlay Active: 11 issues / 5 critical keyboard blockers</h2>
+      <p class="lead-copy" data-i18n="sample_lead">
+        Anonymized output from a live DACH Shopify store running an active accessibility &amp; cookie overlay script. Inspect the exact trace, Theme vs App split, and Liquid diff below before requesting your own scan.
+      </p>
+
+      <!-- Industrial KPI Strip -->
+      <div class="kpi-strip" role="region" aria-label="Sample audit metrics">
+        <div class="kpi-cell">
+          <p class="kpi-label" data-i18n="kpi_total">TOTAL ISSUES</p>
+          <p class="kpi-val">11 <span class="badge badge-major">6 MAJOR</span></p>
+          <p class="kpi-sub" data-i18n="kpi_total_sub">Overlay active: Avada</p>
+        </div>
+        <div class="kpi-cell">
+          <p class="kpi-label" data-i18n="kpi_crit">CRITICAL BLOCKERS</p>
+          <p class="kpi-val">5 <span class="badge badge-crit">FAIL</span></p>
+          <p class="kpi-sub" data-i18n="kpi_crit_sub">Keyboard + ARIA + Alt</p>
+        </div>
+        <div class="kpi-cell">
+          <p class="kpi-label" data-i18n="kpi_variants">BLOCKED VARIANTS</p>
+          <p class="kpi-val">10</p>
+          <p class="kpi-sub" data-i18n="kpi_variants_sub">Non-focusable div/span</p>
+        </div>
+        <div class="kpi-cell">
+          <p class="kpi-label" data-i18n="kpi_contrast">PRIMARY CTA RATIO</p>
+          <p class="kpi-val">3.17:1 <span class="badge badge-crit">&lt; 4.5</span></p>
+          <p class="kpi-sub" data-i18n="kpi_contrast_sub">WCAG 1.4.3 Contrast</p>
+        </div>
+      </div>
+
+      <!-- Tabbed Trace Workbench -->
+      <div class="trace-panel">
+        <div class="tab-bar">
+          <div class="tablist" role="tablist" aria-label="Sample Audit Views">
+            <button
+              type="button"
+              role="tab"
+              id="tab-trace"
+              class="tab-btn"
+              aria-selected="true"
+              aria-controls="panel-trace"
+              data-i18n="tab_trace"
+            >Keyboard Trace Log</button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-split"
+              class="tab-btn"
+              aria-selected="false"
+              aria-controls="panel-split"
+              tabindex="-1"
+              data-i18n="tab_split"
+            >Theme Liquid vs 3rd-Party Apps</button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-diff"
+              class="tab-btn"
+              aria-selected="false"
+              aria-controls="panel-diff"
+              tabindex="-1"
+              data-i18n="tab_diff"
+            >Sample Liquid Diff</button>
+          </div>
+          <span class="sample-tag">HASH: ffb1d076647090ae // DE-HOME-01</span>
+        </div>
+
+        <!-- TAB 1: Keyboard Trace Log -->
+        <div id="panel-trace" class="tab-panel" role="tabpanel" aria-labelledby="tab-trace">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_step">STEP</th>
+                  <th data-i18n="th_selector">SELECTOR</th>
+                  <th data-i18n="th_wcag">WCAG</th>
+                  <th data-i18n="th_finding">OBSERVED BEHAVIOR</th>
+                  <th data-i18n="th_status">STATUS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">TAB #01</td>
+                  <td><span class="code-inline">body &gt; a:first-child</span></td>
+                  <td class="mono">2.4.1</td>
+                  <td data-i18n="trace_r1">No visible Skip-to-Content link on initial Tab press; focus enters full navigation tree.</td>
+                  <td><span class="badge badge-major">MAJOR</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">ESC #01</td>
+                  <td><span class="code-inline">#avada-cookie-bar</span></td>
+                  <td class="mono">2.1.2</td>
+                  <td data-i18n="trace_r2">Overlay / cookie bar detected (Avada); Escape dismissed banner cleanly.</td>
+                  <td><span class="badge badge-ok">PASS</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">TAB #04</td>
+                  <td><span class="code-inline">input.search-bar__input</span></td>
+                  <td class="mono">2.4.7</td>
+                  <td data-i18n="trace_r3">Focus lands on search input with outline: none and zero box-shadow indicator.</td>
+                  <td><span class="badge badge-crit">CRITICAL</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">TAB #05</td>
+                  <td><span class="code-inline">button.search-bar__input-clear</span></td>
+                  <td class="mono">4.1.2</td>
+                  <td data-i18n="trace_r4">Icon-only SVG button has no aria-label or accessible text name.</td>
+                  <td><span class="badge badge-major">MAJOR</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">PDP #01</td>
+                  <td><span class="code-inline">.kaching-bundles__swatch-dropdown</span></td>
+                  <td class="mono">2.1.1</td>
+                  <td data-i18n="trace_r5">10 product variant controls use div/span without tabindex or native radio/button semantics.</td>
+                  <td><span class="badge badge-crit">CRITICAL</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">PDP #02</td>
+                  <td><span class="code-inline">button[name="add"]</span></td>
+                  <td class="mono">1.4.3</td>
+                  <td data-i18n="trace_r6">Primary Add-to-Cart button contrast measured at 3.17:1 (below 4.5:1 minimum).</td>
+                  <td><span class="badge badge-major">MAJOR</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">AXE #01</td>
+                  <td><span class="code-inline">.header__cart-icon</span></td>
+                  <td class="mono">4.1.2</td>
+                  <td data-i18n="trace_r7">Unsupported ARIA attribute on cart icon role (aria-allowed-attr violation).</td>
+                  <td><span class="badge badge-crit">CRITICAL</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: Theme Liquid vs 3rd-Party Apps -->
+        <div id="panel-split" class="tab-panel" role="tabpanel" aria-labelledby="tab-split" hidden>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_origin">ORIGIN</th>
+                  <th data-i18n="th_target">FILE OR APP</th>
+                  <th data-i18n="th_count">ISSUES</th>
+                  <th data-i18n="th_action">REMEDIATION PATH</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge badge-neutral">THEME_LIQUID</span></td>
+                  <td class="mono">layout/theme.liquid</td>
+                  <td class="mono">1</td>
+                  <td data-i18n="split_r1">Inject .a11y-skip-link right after &lt;body&gt; targeting #MainContent.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-neutral">THEME_LIQUID</span></td>
+                  <td class="mono">assets/a11y-fixes.css</td>
+                  <td class="mono">3</td>
+                  <td data-i18n="split_r2">Add global :focus-visible outline rule and adjust Add-to-Cart contrast to &gt;= 4.5:1.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-neutral">THEME_LIQUID</span></td>
+                  <td class="mono">sections/header.liquid</td>
+                  <td class="mono">2</td>
+                  <td data-i18n="split_r3">Add aria-label on search clear button and remove invalid ARIA attribute on .header__cart-icon.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-neutral">THEME_LIQUID</span></td>
+                  <td class="mono">snippets/product-variant-picker.liquid</td>
+                  <td class="mono">5</td>
+                  <td data-i18n="split_r4">Replace div/span variant selectors with native &lt;button&gt; or &lt;input type="radio"&gt; and populate missing alt text.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-major">3RD_PARTY_APP</span></td>
+                  <td class="mono">Avada Script / Bundle Widget</td>
+                  <td class="mono">Detected</td>
+                  <td data-i18n="split_r5">Overlay script detected in DOM but does not remediate theme focus ring, variant controls, or ARIA errors. Vendor ticket template generated if app-owned.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: Sample Liquid Diff -->
+        <div id="panel-diff" class="tab-panel" role="tabpanel" aria-labelledby="tab-diff" hidden>
+          <div class="diff-container">
+            <div class="diff-file-bar">
+              <span>PATCH PREVIEW: assets/a11y-fixes.css + sections/header.liquid</span>
+              <span>WCAG 2.4.7 + 4.1.2 + 1.4.3</span>
+            </div>
+            <pre class="diff-pre"><code class="diff-line diff-hunk">@@ assets/a11y-fixes.css (injected via layout/theme.liquid) @@</code><code class="diff-line diff-add">+ /* Restore visible keyboard focus across header, search, and product forms */</code><code class="diff-line diff-add">+ :is(a, button, input, select, textarea, [tabindex]):focus-visible {</code><code class="diff-line diff-add">+   outline: 2px solid #141413 !important;</code><code class="diff-line diff-add">+   outline-offset: 2px !important;</code><code class="diff-line diff-add">+ }</code><code class="diff-line diff-add">+ button[name="add"], .product-form__submit {</code><code class="diff-line diff-add">+   background-color: #141413; color: #FFFFFF; /* 18.4:1 contrast */</code><code class="diff-line diff-add">+ }</code><code class="diff-line diff-hunk">@@ sections/header.liquid @@</code><code class="diff-line diff-del">- &lt;button class="search-bar__input-clear" type="button"&gt;</code><code class="diff-line diff-add">+ &lt;button class="search-bar__input-clear" type="button" aria-label="{{ 'general.search.clear' | t | default: 'Clear search' }}"&gt;</code><code class="diff-line">    {% render 'icon-close' %}</code><code class="diff-line">  &lt;/button&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DIRECT CONVERSION GATEWAY -->
+    <section class="section-block" aria-labelledby="gateway-heading">
+      <p class="section-kicker" data-i18n="gateway_kicker">03 // SKIP THE FREE QUEUE</p>
+      <h2 id="gateway-heading" data-i18n="gateway_title">Need the full report and Liquid patch today?</h2>
+      <p class="lead-copy" data-i18n="gateway_lead">
+        Fixed-scope technical deliverables. No recurring widget subscription, no theme lock-in.
+      </p>
+
+      <div class="gateway-grid">
+        <article class="offer-card">
+          <div>
+            <div class="offer-top">
+              <h3 class="offer-name" data-i18n="offer1_name">Express Audit + 1 Critical Patch</h3>
+              <span class="offer-price">49 EUR <span class="offer-price-unit" data-i18n="one_time">/ one-time</span></span>
+            </div>
+            <p class="offer-desc" data-i18n="offer1_desc">
+              Priority manual + automated verification of your Shopify storefront with reproducible proof artifacts and your highest-impact Liquid/CSS fix ready to deploy.
+            </p>
+            <ul class="offer-list">
+              <li data-i18n="offer1_b1">Full HTML audit report, WebM keyboard video clip, and raw JSON trace</li>
+              <li data-i18n="offer1_b2">Exact Theme Liquid vs 3rd-Party App attribution table</li>
+              <li data-i18n="offer1_b3">1 critical Liquid/CSS patch ready for your developer or theme editor</li>
+            </ul>
+          </div>
+          <div class="offer-footer">
+            <span class="offer-sla" data-i18n="offer1_sla">DELIVERY: &lt; 24H</span>
+            <a
+              href="https://buy.stripe.com/4gM6oH12ubsj98o2yqasg03"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+              data-i18n="offer1_cta"
+            >Order Express Audit (49 EUR)</a>
+          </div>
+        </article>
+
+        <article class="offer-card is-featured">
+          <div>
+            <div class="offer-top">
+              <h3 class="offer-name" data-i18n="offer2_name">Full Liquid Fix Pack</h3>
+              <span class="offer-price">199 EUR <span class="offer-price-unit" data-i18n="one_time">/ one-time</span></span>
+            </div>
+            <p class="offer-desc" data-i18n="offer2_desc">
+              Complete theme-level remediation for keyboard focus, skip links, variant pickers, cart drawer Escape/Tab flow, ARIA labels, and CTA contrast.
+            </p>
+            <ul class="offer-list">
+              <li data-i18n="offer2_b1">All Theme Liquid &amp; CSS keyboard blockers patched in a clean git diff</li>
+              <li data-i18n="offer2_b2">Pre-written vendor tickets for any 3rd-party app defects outside theme code</li>
+              <li data-i18n="offer2_b3">Before/after Playwright verification trace with SHA-256 audit hash</li>
+            </ul>
+          </div>
+          <div class="offer-footer">
+            <span class="offer-sla" data-i18n="offer2_sla">DELIVERY: 48H</span>
+            <a
+              href="https://buy.stripe.com/aFa00jaD4gMD4S8flcasg00"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+              data-i18n="offer2_cta"
+            >Order Full Liquid Fix Pack (199 EUR)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <p class="footer-legal" data-i18n="footer_legal">
+        SignalCraft A11y CodeGuard provides reproducible technical WCAG 2.2 AA keyboard and DOM diagnostics for Shopify themes. Reports are engineering tools, not legal advice, and do not certify full legal compliance or immunity under BFSG, EAA, or ADA.
+      </p>
+      <p class="footer-meta">
+        CONTACT: <a href="mailto:pierre@signalcraftapps.com">pierre@signalcraftapps.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Optional zero-cost backend endpoint (Cloudflare Worker or Formspree).
+    // Leave empty to use immediate 100% functional mailto + clipboard fallback.
+    window.PLG_SCANNER_CONFIG = {
+      ENDPOINT_URL: "",
+      FALLBACK_EMAIL: "pierre@signalcraftapps.com"
+    };
+
+    const I18N = {
+      en: {
+        skip_link: "Skip to main content",
+        topbar_sub: "BFSG & OVERLAY KEYBOARD CHECK",
+        hero_kicker: "01 // REPRODUCIBLE SHOPIFY KEYBOARD DIAGNOSTIC",
+        hero_title: "Check if your Shopify store passes real keyboard navigation.",
+        hero_lead: "Accessibility overlays rarely fix DOM keyboard traps, non-focusable product variants, or unlabelled header buttons. Submit your store URL for a free 30-second Playwright + axe-core keyboard trace separating Theme Liquid defects from 3rd-party apps.",
+        form_panel_title: "FREE 30S KEYBOARD CHECK",
+        form_panel_meta: "OUTPUT: HTML + WEBM + JSON",
+        label_url: "SHOPIFY STORE URL",
+        hint_url: "https://yourstore.de",
+        label_email: "WORK EMAIL",
+        hint_email: "Where to send the trace",
+        label_report_lang: "REPORT LANGUAGE",
+        label_confirm: "I manage or audit this Shopify store and request a read-only public storefront keyboard trace.",
+        btn_submit: "Run Free Keyboard Check",
+        btn_submitting: "Submitting...",
+        form_sla: "Read-only scan. No theme access required.",
+        btn_mailto: "Open Pre-Filled Email",
+        btn_copy: "Copy Request",
+        btn_copied: "Copied",
+        spec_panel_title: "DIAGNOSTIC PROTOCOL (5 CHECKS)",
+        spec1_title: "Skip Link & Tab Focus Visibility",
+        spec1_desc: "Tests first 10 Tab stops for visible outline/box-shadow and working Skip-to-Content link.",
+        spec2_title: "Overlay & Popup Escape Trap",
+        spec2_desc: "Detects active widgets (Avada, accessiBe, UserWay, EqualWeb) and verifies Escape dismissal on modals.",
+        spec3_title: "Product Variant Keyboard Access",
+        spec3_desc: "Flags size/color swatches rendered as non-focusable div/span elements without tabindex or native inputs.",
+        spec4_title: "Header Icons & CTA Contrast",
+        spec4_desc: "Checks SVG-only buttons for aria-label and computes real Add-to-Cart contrast against 4.5:1 threshold.",
+        spec5_title: "Theme Liquid vs 3rd-Party Attribution",
+        spec5_desc: "Separates issues you can patch directly in Shopify Liquid from script injections owned by third-party apps.",
+        legal_box: "<strong>Technical scope notice:</strong> This tool runs an automated WCAG 2.2 AA keyboard and DOM diagnostic. It does not constitute legal advice and does not guarantee legal immunity or full BFSG / EAA / ADA compliance.",
+        sample_kicker: "02 // LIVE SAMPLE TRACE (ANONYMIZED REAL AUDIT)",
+        sample_title: "Store with Overlay Active: 11 issues / 5 critical keyboard blockers",
+        sample_lead: "Anonymized output from a live DACH Shopify store running an active accessibility & cookie overlay script. Inspect the exact trace, Theme vs App split, and Liquid diff below before requesting your own scan.",
+        kpi_total: "TOTAL ISSUES",
+        kpi_total_sub: "Overlay active: Avada",
+        kpi_crit: "CRITICAL BLOCKERS",
+        kpi_crit_sub: "Keyboard + ARIA + Alt",
+        kpi_variants: "BLOCKED VARIANTS",
+        kpi_variants_sub: "Non-focusable div/span",
+        kpi_contrast: "PRIMARY CTA RATIO",
+        kpi_contrast_sub: "WCAG 1.4.3 Contrast",
+        tab_trace: "Keyboard Trace Log",
+        tab_split: "Theme Liquid vs 3rd-Party Apps",
+        tab_diff: "Sample Liquid Diff",
+        th_step: "STEP",
+        th_selector: "SELECTOR",
+        th_wcag: "WCAG",
+        th_finding: "OBSERVED BEHAVIOR",
+        th_status: "STATUS",
+        trace_r1: "No visible Skip-to-Content link on initial Tab press; focus enters full navigation tree.",
+        trace_r2: "Overlay / cookie bar detected (Avada); Escape dismissed banner cleanly.",
+        trace_r3: "Focus lands on search input with outline: none and zero box-shadow indicator.",
+        trace_r4: "Icon-only SVG button has no aria-label or accessible text name.",
+        trace_r5: "10 product variant controls use div/span without tabindex or native radio/button semantics.",
+        trace_r6: "Primary Add-to-Cart button contrast measured at 3.17:1 (below 4.5:1 minimum).",
+        trace_r7: "Unsupported ARIA attribute on cart icon role (aria-allowed-attr violation).",
+        th_origin: "ORIGIN",
+        th_target: "FILE OR APP",
+        th_count: "ISSUES",
+        th_action: "REMEDIATION PATH",
+        split_r1: "Inject .a11y-skip-link right after <body> targeting #MainContent.",
+        split_r2: "Add global :focus-visible outline rule and adjust Add-to-Cart contrast to >= 4.5:1.",
+        split_r3: "Add aria-label on search clear button and remove invalid ARIA attribute on .header__cart-icon.",
+        split_r4: "Replace div/span variant selectors with native <button> or <input type=\"radio\"> and populate missing alt text.",
+        split_r5: "Overlay script detected in DOM but does not remediate theme focus ring, variant controls, or ARIA errors. Vendor ticket template generated if app-owned.",
+        gateway_kicker: "03 // SKIP THE FREE QUEUE",
+        gateway_title: "Need the full report and Liquid patch today?",
+        gateway_lead: "Fixed-scope technical deliverables. No recurring widget subscription, no theme lock-in.",
+        one_time: "/ one-time",
+        offer1_name: "Express Audit + 1 Critical Patch",
+        offer1_desc: "Priority manual + automated verification of your Shopify storefront with reproducible proof artifacts and your highest-impact Liquid/CSS fix ready to deploy.",
+        offer1_b1: "Full HTML audit report, WebM keyboard video clip, and raw JSON trace",
+        offer1_b2: "Exact Theme Liquid vs 3rd-Party App attribution table",
+        offer1_b3: "1 critical Liquid/CSS patch ready for your developer or theme editor",
+        offer1_sla: "DELIVERY: < 24H",
+        offer1_cta: "Order Express Audit (49 EUR)",
+        offer2_name: "Full Liquid Fix Pack",
+        offer2_desc: "Complete theme-level remediation for keyboard focus, skip links, variant pickers, cart drawer Escape/Tab flow, ARIA labels, and CTA contrast.",
+        offer2_b1: "All Theme Liquid & CSS keyboard blockers patched in a clean git diff",
+        offer2_b2: "Pre-written vendor tickets for any 3rd-party app defects outside theme code",
+        offer2_b3: "Before/after Playwright verification trace with SHA-256 audit hash",
+        offer2_sla: "DELIVERY: 48H",
+        offer2_cta: "Order Full Liquid Fix Pack (199 EUR)",
+        footer_legal: "SignalCraft A11y CodeGuard provides reproducible technical WCAG 2.2 AA keyboard and DOM diagnostics for Shopify themes. Reports are engineering tools, not legal advice, and do not certify full legal compliance or immunity under BFSG, EAA, or ADA.",
+        err_url: "Enter a valid public store URL (e.g. https://yourstore.de).",
+        err_email: "Enter a valid work email address.",
+        err_confirm: "Confirm that you manage or audit this store before submitting.",
+        res_queued_title: "QUEUED",
+        res_queued_desc: "Your scan request was submitted. You will receive the HTML report and WebM trace at the email above.",
+        res_fallback_title: "READY TO SEND",
+        res_fallback_desc: "Click below to open your email client with the structured scan request pre-filled, or copy the request payload directly."
+      },
+      de: {
+        skip_link: "Zum Hauptinhalt springen",
+        topbar_sub: "BFSG & OVERLAY TASTATUR-CHECK",
+        hero_kicker: "01 // REPRODUZIERBARE SHOPIFY TASTATUR-DIAGNOSE",
+        hero_title: "Pruefen Sie, ob Ihr Shopify-Shop echte Tastaturnavigation besteht.",
+        hero_lead: "Barrierefreiheits-Overlays beheben selten DOM-Tastaturfallen, nicht fokussierbare Produktvarianten oder unbeschriftete Header-Buttons. Senden Sie Ihre Shop-URL fuer einen kostenlosen 30-Sekunden Playwright + axe-core Tastatur-Trace mit Trennung zwischen Theme Liquid und Drittanbieter-Apps.",
+        form_panel_title: "KOSTENLOSER 30S TASTATUR-CHECK",
+        form_panel_meta: "AUSGABE: HTML + WEBM + JSON",
+        label_url: "SHOPIFY SHOP-URL",
+        hint_url: "https://ihr-shop.de",
+        label_email: "GESCHAEFTLICHE E-MAIL",
+        hint_email: "Empfaenger fuer den Report",
+        label_report_lang: "REPORT-SPRACHE",
+        label_confirm: "Ich verwalte oder pruefe diesen Shopify-Shop und fordere einen lesenden Tastatur-Trace der oeffentlichen Storefront an.",
+        btn_submit: "Kostenlosen Tastatur-Check starten",
+        btn_submitting: "Wird gesendet...",
+        form_sla: "Nur lesender Scan. Kein Theme-Zugang noetig.",
+        btn_mailto: "Vorausgefuellte E-Mail oeffnen",
+        btn_copy: "Anfrage kopieren",
+        btn_copied: "Kopiert",
+        spec_panel_title: "PRUEFPROTOKOLL (5 CHECKS)",
+        spec1_title: "Skip-Link & Tab-Fokus Sichtbarkeit",
+        spec1_desc: "Prueft die ersten 10 Tab-Schritte auf sichtbare Outline/Box-Shadow-Markierung und funktionierenden Skip-Link.",
+        spec2_title: "Overlay- & Popup-Escape-Falle",
+        spec2_desc: "Erkennt aktive Widgets (Avada, accessiBe, UserWay, EqualWeb) und prueft das Schliessen von Modals per Escape.",
+        spec3_title: "Tastaturzugang Produktvarianten",
+        spec3_desc: "Meldet Groessen-/Farb-Swatches auf div/span ohne tabindex oder native Button-/Radio-Semantik.",
+        spec4_title: "Header-Icons & CTA-Kontrast",
+        spec4_desc: "Prueft reine SVG-Buttons auf aria-label und misst den realen Warenkorb-Button-Kontrast gegen 4.5:1.",
+        spec5_title: "Theme Liquid vs. Drittanbieter-Apps",
+        spec5_desc: "Trennt Fehler, die direkt im Shopify-Theme behoben werden koennen, von externen App-Skripten.",
+        legal_box: "<strong>Technischer Hinweis:</strong> Dieses Tool fuehrt eine automatisierte WCAG 2.2 AA Tastatur- und DOM-Diagnose durch. Es stellt keine Rechtsberatung dar und garantiert keine Rechtsimmunitaet oder vollstaendige BFSG-/EAA-/ADA-Konformitaet.",
+        sample_kicker: "02 // LIVE-BEISPIEL-TRACE (ANONYMISIERTER REAL-AUDIT)",
+        sample_title: "Shop mit aktivem Overlay: 11 Fehler / 5 kritische Tastatur-Blocker",
+        sample_lead: "Anonymisierte Auswertung eines aktiven DACH-Shopify-Shops mit laufendem Overlay-Skript. Pruefen Sie Trace-Log, Theme-vs-App-Aufteilung und Liquid-Diff vor Ihrer eigenen Anfrage.",
+        kpi_total: "GESAMTFEHLER",
+        kpi_total_sub: "Overlay aktiv: Avada",
+        kpi_crit: "KRITISCHE BLOCKER",
+        kpi_crit_sub: "Tastatur + ARIA + Alt",
+        kpi_variants: "BLOCKIERTE VARIANTEN",
+        kpi_variants_sub: "Nicht fokussierbare div/span",
+        kpi_contrast: "CTA-KONTRAST",
+        kpi_contrast_sub: "WCAG 1.4.3 Kontrast",
+        tab_trace: "Keyboard Trace Log",
+        tab_split: "Theme Liquid vs. Drittanbieter-Apps",
+        tab_diff: "Beispiel Liquid-Diff",
+        th_step: "SCHRITT",
+        th_selector: "SELEKTOR",
+        th_wcag: "WCAG",
+        th_finding: "BEOBACHTETES VERHALTEN",
+        th_status: "STATUS",
+        trace_r1: "Kein sichtbarer Skip-to-Content-Link beim ersten Tab; Fokus springt direkt in die Navigation.",
+        trace_r2: "Overlay / Cookie-Banner erkannt (Avada); Escape schliesst das Banner sauber.",
+        trace_r3: "Fokus auf Suchfeld ohne sichtbaren Rahmen (outline: none, kein box-shadow).",
+        trace_r4: "SVG-Icon-Button ohne aria-label oder zugaenglichen Textnamen.",
+        trace_r5: "10 Produktvarianten nutzen div/span ohne tabindex oder native Radio-/Button-Elemente.",
+        trace_r6: "Kontrast des Haupt-Warenkorb-Buttons liegt bei 3.17:1 (unter 4.5:1 Minimum).",
+        trace_r7: "Unzulaessiges ARIA-Attribut auf Warenkorb-Icon-Rolle (aria-allowed-attr).",
+        th_origin: "URSPRUNG",
+        th_target: "DATEI ODER APP",
+        th_count: "ANZAHL",
+        th_action: "BEHEBUNGSPFAD",
+        split_r1: ".a11y-skip-link direkt nach <body> mit Ziel #MainContent einfuegen.",
+        split_r2: "Globale :focus-visible Regel ergaenzen und CTA-Kontrast auf >= 4.5:1 anheben.",
+        split_r3: "aria-label am Such-Clear-Button setzen und ungueltiges ARIA-Attribut an .header__cart-icon entfernen.",
+        split_r4: "div/span Varianten-Swatches durch native <button> oder <input type=\"radio\"> ersetzen und Alt-Texte ergaenzen.",
+        split_r5: "Overlay-Skript im DOM aktiv, behebt aber weder Fokusrahmen noch Varianten-Steuerung oder ARIA-Fehler. Bei App-Fehlern wird ein Vendor-Ticket erzeugt.",
+        gateway_kicker: "03 // WARTESCHLANGE UEBERSPRINGEN",
+        gateway_title: "Komplettreport und Liquid-Patch noch heute noetig?",
+        gateway_lead: "Klar abgegrenzte technische Lieferung. Kein laufendes Widget-Abo, kein Theme-Lock-in.",
+        one_time: "/ einmalig",
+        offer1_name: "Express-Audit + 1 kritischer Patch",
+        offer1_desc: "Priorisierte Pruefung Ihrer Shopify-Storefront inklusive reproduzierbarer Nachweis-Dateien und sofort einsetzbarem Liquid/CSS-Fix fuer den wichtigsten Blocker.",
+        offer1_b1: "Vollstaendiger HTML-Audit-Report, WebM-Tastaturvideo und JSON-Trace",
+        offer1_b2: "Exakte Aufteilung Theme Liquid vs. Drittanbieter-Apps",
+        offer1_b3: "1 kritischer Liquid/CSS-Patch direkt fuer Entwickler oder Theme-Editor",
+        offer1_sla: "LIEFERUNG: < 24H",
+        offer1_cta: "Express-Audit bestellen (49 EUR)",
+        offer2_name: "Full Liquid Fix Pack",
+        offer2_desc: "Vollstaendige Theme-Behebung fuer Tastaturfokus, Skip-Links, Varianten-Picker, Warenkorb-Drawer Escape/Tab-Flow, ARIA-Labels und CTA-Kontrast.",
+        offer2_b1: "Alle Theme-Liquid- und CSS-Tastaturblocker als sauberer Git-Diff behoben",
+        offer2_b2: "Vorformulierte Vendor-Tickets fuer externe App-Fehler ausserhalb des Themes",
+        offer2_b3: "Vorher/Nachher Playwright-Verifizierung mit SHA-256 Audit-Hash",
+        offer2_sla: "LIEFERUNG: 48H",
+        offer2_cta: "Full Liquid Fix Pack bestellen (199 EUR)",
+        footer_legal: "SignalCraft A11y CodeGuard liefert reproduzierbare technische WCAG 2.2 AA Tastatur- und DOM-Diagnosen fuer Shopify-Themes. Die Berichte sind technische Werkzeuge, keine Rechtsberatung und bescheinigen keine vollstaendige Rechtskonformitaet oder Immunitaet nach BFSG, EAA oder ADA.",
+        err_url: "Bitte eine gueltige oeffentliche Shop-URL eingeben (z.B. https://ihr-shop.de).",
+        err_email: "Bitte eine gueltige geschaeftliche E-Mail-Adresse eingeben.",
+        err_confirm: "Bitte bestaetigen Sie, dass Sie diesen Shop verwalten oder pruefen.",
+        res_queued_title: "EINGEREICHT",
+        res_queued_desc: "Ihre Scan-Anfrage wurde uebermittelt. Sie erhalten HTML-Report und WebM-Trace an die angegebene E-Mail.",
+        res_fallback_title: "VERSANDBEREIT",
+        res_fallback_desc: "Klicken Sie unten, um die vorausgefuellte Anfrage in Ihrem E-Mail-Programm zu oeffnen, oder kopieren Sie den Text direkt."
+      }
+    };
+
+    let currentLang = "en";
+
+    function applyLanguage(lang) {
+      currentLang = lang === "de" ? "de" : "en";
+      document.documentElement.lang = currentLang;
+      const dict = I18N[currentLang];
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (!key || !(key in dict)) return;
+        if (key === "legal_box") {
+          el.innerHTML = dict[key];
+        } else {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === currentLang ? "true" : "false");
+      });
+
+      // Sync default report language if untouched
+      const rlangDe = document.getElementById("rlang-de");
+      const rlangEn = document.getElementById("rlang-en");
+      if (currentLang === "de" && rlangDe) rlangDe.checked = true;
+      if (currentLang === "en" && rlangEn) rlangEn.checked = true;
+    }
+
+    // Language switcher
+    document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.getAttribute("data-set-lang"));
+      });
+    });
+
+    // Initial language detection (?lang=de or ?lang=en, else browser locale)
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get("lang") || "").toLowerCase();
+      if (qLang === "de" || qLang === "en") {
+        applyLanguage(qLang);
+      } else if ((navigator.language || "").toLowerCase().startsWith("de")) {
+        applyLanguage("de");
+      } else {
+        applyLanguage("en");
+      }
+    })();
+
+    // Accessible Tabs (click + ArrowLeft/ArrowRight)
+    const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+    function activateTab(tab) {
+      tabButtons.forEach((btn) => {
+        const selected = btn === tab;
+        btn.setAttribute("aria-selected", selected ? "true" : "false");
+        btn.setAttribute("tabindex", selected ? "0" : "-1");
+        const panelId = btn.getAttribute("aria-controls");
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) panel.hidden = !selected;
+      });
+    }
+    tabButtons.forEach((btn, idx) => {
+      btn.addEventListener("click", () => activateTab(btn));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = tabButtons[(idx + 1) % tabButtons.length];
+          activateTab(next);
+          next.focus();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length];
+          activateTab(prev);
+          prev.focus();
+        }
+      });
+    });
+
+    // Strict URL normalization & validation
+    function normalizeStoreUrl(raw) {
+      const trimmed = (raw || "").trim();
+      if (!trimmed) return null;
+      const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : "https://" + trimmed;
+      try {
+        const parsed = new URL(withScheme);
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+        const host = parsed.hostname.toLowerCase();
+        if (!host || !host.includes(".") || host === "localhost" || /^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+          return null;
+        }
+        return parsed.origin + (parsed.pathname === "/" ? "/" : parsed.pathname);
+      } catch {
+        return null;
+      }
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((email || "").trim());
+    }
+
+    function setFieldError(inputEl, errorEl, message) {
+      if (message) {
+        inputEl.setAttribute("aria-invalid", "true");
+        errorEl.textContent = message;
+        errorEl.classList.add("visible");
+      } else {
+        inputEl.removeAttribute("aria-invalid");
+        errorEl.textContent = "";
+        errorEl.classList.remove("visible");
+      }
+    }
+
+    // Form submit with configurable ENDPOINT_URL + zero-cost fallback
+    const form = document.getElementById("scan-form");
+    const urlInput = document.getElementById("store-url");
+    const emailInput = document.getElementById("work-email");
+    const confirmInput = document.getElementById("confirm-owner");
+    const hpInput = document.getElementById("company_website");
+    const submitBtn = document.getElementById("submit-btn");
+
+    const errUrl = document.getElementById("error-url");
+    const errEmail = document.getElementById("error-email");
+    const errConfirm = document.getElementById("error-confirm");
+
+    const resultBox = document.getElementById("result-box");
+    const resultStatus = document.getElementById("result-status");
+    const resultMode = document.getElementById("result-mode");
+    const resultDesc = document.getElementById("result-desc");
+    const resultPayload = document.getElementById("result-payload");
+    const mailtoLink = document.getElementById("mailto-link");
+    const copyBtn = document.getElementById("copy-btn");
+
+    let lastPayloadText = "";
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const dict = I18N[currentLang];
+
+      // Honeypot check: silently ignore bots
+      if (hpInput.value.trim() !== "") {
+        return;
+      }
+
+      const normalizedUrl = normalizeStoreUrl(urlInput.value);
+      const emailVal = emailInput.value.trim();
+      const confirmed = confirmInput.checked;
+      const reportLang = (form.querySelector('input[name="report_lang"]:checked') || { value: "en" }).value;
+
+      let valid = true;
+      if (!normalizedUrl) {
+        setFieldError(urlInput, errUrl, dict.err_url);
+        valid = false;
+      } else {
+        urlInput.value = normalizedUrl;
+        setFieldError(urlInput, errUrl, "");
+      }
+
+      if (!isValidEmail(emailVal)) {
+        setFieldError(emailInput, errEmail, dict.err_email);
+        valid = false;
+      } else {
+        setFieldError(emailInput, errEmail, "");
+      }
+
+      if (!confirmed) {
+        errConfirm.textContent = dict.err_confirm;
+        errConfirm.classList.add("visible");
+        valid = false;
+      } else {
+        errConfirm.textContent = "";
+        errConfirm.classList.remove("visible");
+      }
+
+      if (!valid) return;
+
+      const payload = {
+        store_url: normalizedUrl,
+        email: emailVal,
+        report_lang: reportLang,
+        confirmed_owner: true,
+        submitted_at: new Date().toISOString()
+      };
+
+      const domain = new URL(normalizedUrl).hostname.replace(/^www\./, "");
+      const subject = `keyboard check request: ${domain} (${reportLang.toUpperCase()})`;
+      const bodyLines = [
+        "Free 30s Shopify Keyboard Check Request",
+        `Store URL: ${payload.store_url}`,
+        `Work Email: ${payload.email}`,
+        `Report Language: ${payload.report_lang.toUpperCase()}`,
+        `Confirmed store manager/auditor: Yes`,
+        `CLI: npx tsx track_2_plg_scanner/process_scan_request.ts --url "${payload.store_url}" --email "${payload.email}" --lang ${payload.report_lang}`
+      ];
+      lastPayloadText = bodyLines.join("\n");
+
+      const fallbackEmail = (window.PLG_SCANNER_CONFIG && window.PLG_SCANNER_CONFIG.FALLBACK_EMAIL) || "pierre@signalcraftapps.com";
+      mailtoLink.href = `mailto:${encodeURIComponent(fallbackEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastPayloadText)}`;
+      resultPayload.textContent = lastPayloadText;
+
+      const endpoint = (window.PLG_SCANNER_CONFIG && window.PLG_SCANNER_CONFIG.ENDPOINT_URL || "").trim();
+      if (endpoint) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = dict.btn_submitting;
+        try {
+          const resp = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (resp.ok) {
+            resultStatus.textContent = dict.res_queued_title;
+            resultMode.textContent = "WEBHOOK POST 200";
+            resultDesc.textContent = dict.res_queued_desc;
+            resultBox.classList.add("visible", "is-success");
+            submitBtn.disabled = false;
+            submitBtn.textContent = dict.btn_submit;
+            return;
+          }
+        } catch {
+          // Fall through cleanly to zero-cost mailto + clipboard fallback
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = dict.btn_submit;
+        }
+      }
+
+      // Immediate zero-cost fallback
+      resultStatus.textContent = dict.res_fallback_title;
+      resultMode.textContent = "MAILTO + CLIPBOARD FALLBACK";
+      resultDesc.textContent = dict.res_fallback_desc;
+      resultBox.classList.add("visible", "is-success");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const dict = I18N[currentLang];
+      try {
+        await navigator.clipboard.writeText(lastPayloadText);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = lastPayloadText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      copyBtn.textContent = dict.btn_copied;
+      setTimeout(() => {
+        copyBtn.textContent = dict.btn_copy;
+      }, 1800);
+    });
+  </script>
+</body>
+</html>

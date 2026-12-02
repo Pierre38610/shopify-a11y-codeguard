@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offre Partenaire Marque Blanche — Audit Clavier Shopify pour DPO & Consultants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF8F5;
+      --bg-linen: #F2EFE9;
+      --bg-surface: #FFFFFF;
+      --border-rule: #DED9CE;
+      --text-ink: #121211;
+      --text-muted: #57554F;
+      --accent: #1E3A2F;
+      --accent-hover: #152921;
+      --danger: #7A1C1C;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      border-bottom: 1px solid var(--border-rule);
+      background: var(--bg-paper);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      color: var(--text-ink);
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-link {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .nav-link:hover { color: var(--text-ink); }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-rule);
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--bg-linen);
+    }
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1), color 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .lang-btn.is-active {
+      background: var(--accent);
+      color: #FAF8F5;
+    }
+
+    /* Typography helpers */
+    .ed-label {
+      margin: 0 0 16px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .ed-h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 4.8vw, 4rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--text-ink);
+    }
+    .ed-h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text-ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 2px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FAF8F5;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-ink);
+      border: 1px solid var(--border-rule);
+    }
+    .btn-secondary:hover {
+      border-color: var(--text-ink);
+    }
+
+    /* Hero Asymmetric 7 / 5 */
+    .hero {
+      padding: 80px 0 96px;
+      border-bottom: 1px solid var(--border-rule);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 48px;
+      align-items: end;
+    }
+    .hero-lead {
+      margin: 24px 0 0 0;
+      max-width: 58ch;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .specimen {
+      background: var(--bg-linen);
+      border: 1px solid var(--border-rule);
+      padding: 24px;
+    }
+    .specimen-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .specimen-list {
+      margin: 16px 0 0 0;
+      padding: 0;
+    }
+    .specimen-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-rule);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .specimen-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .specimen-row dt { color: var(--text-muted); }
+    .specimen-row dd {
+      margin: 0;
+      font-weight: 500;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .val-ok { color: var(--accent); }
+    .val-fail { color: var(--danger); }
+
+    /* Sections */
+    .section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-rule);
+    }
+    .split-4-8 {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .prose {
+      max-width: 62ch;
+      color: var(--text-muted);
+      margin: 16px 0 0 0;
+    }
+
+    /* Comparison Table */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rule);
+      margin-top: 24px;
+    }
+    .compare-table th {
+      text-align: left;
+      padding: 12px 16px;
+      background: var(--bg-linen);
+      border-bottom: 1px solid var(--border-rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .compare-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-rule);
+      font-size: 14px;
+      vertical-align: top;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table td:first-child { font-weight: 500; color: var(--text-ink); width: 28%; }
+    .compare-table td:nth-child(2) { color: var(--text-muted); }
+    .compare-table td:nth-child(3) { color: var(--accent); font-weight: 500; }
+
+    /* Deliverables Ledger */
+    .ledger {
+      margin-top: 32px;
+      border-top: 1px solid var(--border-rule);
+    }
+    .ledger-item {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 4fr) minmax(0, 7fr);
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border-rule);
+      align-items: baseline;
+    }
+    .ledger-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .ledger-title {
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--text-ink);
+    }
+    .ledger-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 60ch;
+    }
+
+    .sample-links {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* Pricing Grid (2 clean formulas) */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .plan-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rule);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .plan-card.is-featured {
+      background: var(--bg-linen);
+      border-color: var(--accent);
+      border-top-width: 3px;
+    }
+    .plan-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .plan-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+    .plan-price {
+      margin: 16px 0;
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-unit {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .plan-list {
+      list-style: none;
+      margin: 20px 0 28px;
+      padding: 0;
+      border-top: 1px solid var(--border-rule);
+    }
+    .plan-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-rule);
+      font-size: 14px;
+      color: var(--text-ink);
+    }
+
+    /* Final CTA Band */
+    .cta-band {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-rule);
+    }
+    .cta-box {
+      background: var(--bg-linen);
+      border: 1px solid var(--border-rule);
+      border-left: 3px solid var(--accent);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 32px;
+      align-items: center;
+    }
+    .cta-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 40px 0 64px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .footer-legal {
+      max-width: 72ch;
+      margin: 0;
+      line-height: 1.6;
+    }
+    .footer-contact {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .split-4-8, .pricing-grid, .cta-box, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .ledger-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .footer-contact { text-align: left; }
+      .nav-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">SignalCraft</span>
+        <span class="brand-tag" data-fr="Marque Blanche Partenaires" data-de="White-Label-Partner">Marque Blanche Partenaires</span>
+      </a>
+      <div class="topbar-right">
+        <a href="#livrables" class="nav-link" data-fr="Livrables" data-de="Leistungen">Livrables</a>
+        <a href="#tarifs" class="nav-link" data-fr="Tarifs" data-de="Preise">Tarifs</a>
+        <a href="#test-gratuit" class="nav-link" data-fr="Audit test gratuit" data-de="Kostenloser Test">Audit test gratuit</a>
+        <div class="lang-switch" role="group" aria-label="Langue / Sprache">
+          <button type="button" class="lang-btn is-active" data-set-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-set-lang="de" aria-pressed="false">DE</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 / HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="ed-label" data-fr="01 / BRIQUE TECHNIQUE POUR DPO & CONSULTANTS ACCESSIBILITÉ" data-de="01 / TECHNIKBAUSTEIN FÜR DSB, BFSG- & BARRIEREFREIHEITSBERATER">01 / BRIQUE TECHNIQUE POUR DPO & CONSULTANTS ACCESSIBILITÉ</p>
+          <h1 class="ed-h1" data-fr="Vous auditez le cadre légal. Nous livrons la preuve clavier et le diff Liquid sous votre nom." data-de="Sie prüfen den Rechtsrahmen. Wir liefern Tastatur-Nachweis und Liquid-Diff unter Ihrem Namen.">Vous auditez le cadre légal. Nous livrons la preuve clavier et le diff Liquid sous votre nom.</h1>
+          <p class="hero-lead" data-fr="Pour les DPO externes, cabinets RGPD et consultants EAA/RGAA qui accompagnent des boutiques Shopify : recevez un rapport HTML/PDF 100 % à vos couleurs, une vidéo clavier horodatée et le diff Liquid/CSS prêt pour l'équipe web de votre client." data-de="Für externe Datenschutzbeauftragte und BFSG-/WCAG-Berater mit Shopify-Mandanten: Sie erhalten einen HTML/PDF-Bericht in Ihrem Branding, eine zeitgestempelte Tastatur-Aufzeichnung und das fertige Liquid/CSS-Diff für das Web-Team Ihres Kunden.">Pour les DPO externes, cabinets RGPD et consultants EAA/RGAA qui accompagnent des boutiques Shopify : recevez un rapport HTML/PDF 100 % à vos couleurs, une vidéo clavier horodatée et le diff Liquid/CSS prêt pour l'équipe web de votre client.</p>
+          <div class="hero-actions">
+            <a id="hero-cta" href="mailto:pierre@signalcraftapps.com?subject=Test%20audit%20marque%20blanche" class="btn btn-primary" data-fr="Demander 1 audit marque blanche gratuit" data-de="1 kostenloses White-Label-Audit anfordern">Demander 1 audit marque blanche gratuit</a>
+            <a id="hero-sample-link" href="./samples/sample_whitelabel_fr.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-fr="Voir un exemple de rapport (FR)" data-de="Beispielbericht ansehen (DE)">Voir un exemple de rapport (FR)</a>
+          </div>
+        </div>
+
+        <aside class="specimen" aria-label="Spécimen de livrable">
+          <div class="specimen-head">
+            <span data-fr="Spécimen livrable partenaire" data-de="Muster Partner-Lieferung">Spécimen livrable partenaire</span>
+            <span>Shopify Liquid</span>
+          </div>
+          <dl class="specimen-list">
+            <div class="specimen-row">
+              <dt data-fr="Rapport HTML + Print PDF" data-de="HTML-Bericht + Druck-PDF">Rapport HTML + Print PDF</dt>
+              <dd class="val-ok" data-fr="100 % à votre nom" data-de="100 % Ihr Branding">100 % à votre nom</dd>
+            </div>
+            <div class="specimen-row">
+              <dt data-fr="Mention SignalCraft / Stripe" data-de="Hinweis auf Dritte / Stripe">Mention SignalCraft / Stripe</dt>
+              <dd class="val-ok">0</dd>
+            </div>
+            <div class="specimen-row">
+              <dt data-fr="Preuve vidéo clavier (.webm)" data-de="Tastatur-Videobeweis (.webm)">Preuve vidéo clavier (.webm)</dt>
+              <dd class="val-ok" data-fr="Incluse" data-de="Enthalten">Incluse</dd>
+            </div>
+            <div class="specimen-row">
+              <dt data-fr="Séparation Thème vs Apps Tierces" data-de="Trennung Theme vs. Dritt-Apps">Séparation Thème vs Apps Tierces</dt>
+              <dd class="val-ok" data-fr="Automatisée" data-de="Automatisiert">Automatisée</dd>
+            </div>
+            <div class="specimen-row">
+              <dt data-fr="Blocage typique détecté (ex. variantes)" data-de="Typische Blockade (z. B. Varianten)">Blocage typique détecté (ex. variantes)</dt>
+              <dd class="val-fail" data-fr="WCAG 2.1.1 — Patch fourni" data-de="WCAG 2.1.1 — Diff enthalten">WCAG 2.1.1 — Patch fourni</dd>
+            </div>
+            <div class="specimen-row">
+              <dt data-fr="Délai de livraison partenaire" data-de="Lieferzeit für Partner">Délai de livraison partenaire</dt>
+              <dd>24 h</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02 / LE PROBLÈME -->
+    <section class="section">
+      <div class="container split-4-8">
+        <div>
+          <p class="ed-label" data-fr="02 / LE CONSTAT TERRAIN" data-de="02 / DIE PRAXISLÜCKE">02 / LE CONSTAT TERRAIN</p>
+          <h2 class="ed-h2" data-fr="Le cadre légal est votre métier. Le débogage Liquid prend des heures." data-de="Recht und Beratung sind Ihr Kern. Liquid-Debugging kostet Stunden.">Le cadre légal est votre métier. Le débogage Liquid prend des heures.</h2>
+        </div>
+        <div>
+          <p class="prose" data-fr="Lorsqu'un client e-commerce vous sollicite sur le BFSG, le RGAA ou l'EAA, le cadrage documentaire (déclaration d'accessibilité, registre, gouvernance) est maîtrisé. En revanche, vérifier manuellement les pièges clavier d'un tiroir panier Shopify, distinguer ce qui relève du thème Liquid ou d'une app tierce (Klaviyo, Avada, bundles) et rédiger des correctifs exploitables par un développeur immobilise vite une demi-journée." data-de="Wenn ein Online-Shop Sie für BFSG, WCAG 2.2 AA oder EAA mandatiert, ist die rechtliche und organisatorische Einordnung Ihr Kerngeschäft. Doch das manuelle Testen von Tastaturfallen im Shopify-Warenkorb, das Trennen von Theme-Code und Drittanbieter-Apps sowie das Schreiben konkreter Liquid/CSS-Fixes kostet pro Shop schnell einen halben Arbeitstag.">Lorsqu'un client e-commerce vous sollicite sur le BFSG, le RGAA ou l'EAA, le cadrage documentaire (déclaration d'accessibilité, registre, gouvernance) est maîtrisé. En revanche, vérifier manuellement les pièges clavier d'un tiroir panier Shopify, distinguer ce qui relève du thème Liquid ou d'une app tierce (Klaviyo, Avada, bundles) et rédiger des correctifs exploitables par un développeur immobilise vite une demi-journée.</p>
+
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-fr="Étape technique" data-de="Technischer Schritt">Étape technique</th>
+                <th data-fr="Test manuel interne" data-de="Manuelle Eigenprüfung">Test manuel interne</th>
+                <th data-fr="Brique marque blanche" data-de="White-Label-Baustein">Brique marque blanche</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-fr="Parcours clavier (Tab / Échap)" data-de="Tastatur-Kaufprozess (Tab / Esc)">Parcours clavier (Tab / Échap)</td>
+                <td data-fr="45 à 90 min + captures manuelles" data-de="45–90 Min. + manuelle Screenshots">45 à 90 min + captures manuelles</td>
+                <td data-fr="Vidéo .webm + captures horodatées prêtes" data-de=".webm-Video + zeitgestempelte Nachweise">Vidéo .webm + captures horodatées prêtes</td>
+              </tr>
+              <tr>
+                <td data-fr="Tri Thème Liquid vs Apps Tierces" data-de="Trennung Theme vs. Dritt-Apps">Tri Thème Liquid vs Apps Tierces</td>
+                <td data-fr="Inspection DOM fastidieuse" data-de="Aufwendige DOM-Inspektion">Inspection DOM fastidieuse</td>
+                <td data-fr="Séparation chiffrée + tickets éditeurs" data-de="Klare Zuordnung + fertige App-Tickets">Séparation chiffrée + tickets éditeurs</td>
+              </tr>
+              <tr>
+                <td data-fr="Transmission à l'équipe web" data-de="Übergabe an das Web-Team">Transmission à l'équipe web</td>
+                <td data-fr="Recommandations génériques" data-de="Allgemeine Hinweise">Recommandations génériques</td>
+                <td data-fr="Annexe Diff Liquid/CSS ciblée" data-de="Gezieltes Liquid/CSS-Diff im Anhang">Annexe Diff Liquid/CSS ciblée</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / LIVRABLES -->
+    <section id="livrables" class="section">
+      <div class="container">
+        <p class="ed-label" data-fr="03 / CONTENU D'UN DOSSIER MARQUE BLANCHE" data-de="03 / INHALT EINES WHITE-LABEL-DOSSIERS">03 / CONTENU D'UN DOSSIER MARQUE BLANCHE</p>
+        <h2 class="ed-h2" data-fr="Quatre pièces techniques prêtes à intégrer dans votre mission." data-de="Vier technische Bausteine, sofort in Ihr Mandat integrierbar.">Quatre pièces techniques prêtes à intégrer dans votre mission.</h2>
+
+        <div class="ledger">
+          <div class="ledger-item">
+            <div class="ledger-num">01</div>
+            <div class="ledger-title" data-fr="Rapport HTML/PDF à votre marque" data-de="HTML/PDF-Bericht in Ihrem Branding">Rapport HTML/PDF à votre marque</div>
+            <p class="ledger-desc" data-fr="En-tête avec le nom de votre cabinet, votre adresse de contact et votre couleur d'accent. Mise en page imprimable en PDF A4 sans aucune référence à un sous-traitant externe." data-de="Kopfzeile mit Ihrem Kanzleinamen, Ihrer Kontaktadresse und Ihrer Akzentfarbe. Sauberes A4-Druck-CSS ohne jeden Hinweis auf externe Dienstleister.">En-tête avec le nom de votre cabinet, votre adresse de contact et votre couleur d'accent. Mise en page imprimable en PDF A4 sans aucune référence à un sous-traitant externe.</p>
+          </div>
+          <div class="ledger-item">
+            <div class="ledger-num">02</div>
+            <div class="ledger-title" data-fr="Preuve vidéo clavier & empreinte horodatée" data-de="Tastatur-Videobeweis & Zeitstempel-Hash">Preuve vidéo clavier & empreinte horodatée</div>
+            <p class="ledger-desc" data-fr="Enregistrement réel du parcours Tab / Shift+Tab / Échap sur la page d'accueil, la fiche produit et le panier, accompagné d'une empreinte de registre horodatée." data-de="Reale Aufzeichnung der Tab-/Shift+Tab-/Esc-Navigation über Startseite, Produktseite und Warenkorb inklusive zeitgestempeltem Protokoll-Hash.">Enregistrement réel du parcours Tab / Shift+Tab / Échap sur la page d'accueil, la fiche produit et le panier, accompagné d'une empreinte de registre horodatée.</p>
+          </div>
+          <div class="ledger-item">
+            <div class="ledger-num">03</div>
+            <div class="ledger-title" data-fr="Matrice WCAG 2.2 AA & tickets apps tierces" data-de="WCAG-2.2-AA-Matrix & App-Support-Tickets">Matrice WCAG 2.2 AA & tickets apps tierces</div>
+            <p class="ledger-desc" data-fr="Chaque anomalie est classée par sévérité (Critique, Majeur, Mineur), sélecteur DOM exact et origine : Code Thème Liquid ou App Tierce (avec texte de ticket prêt à envoyer à l'éditeur)." data-de="Jeder Befund wird nach Schweregrad, exaktem DOM-Selektor und Ursache klassifiziert: Theme-Liquid-Code oder Drittanbieter-App (mit fertigem Support-Ticket-Text).">Chaque anomalie est classée par sévérité (Critique, Majeur, Mineur), sélecteur DOM exact et origine : Code Thème Liquid ou App Tierce (avec texte de ticket prêt à envoyer à l'éditeur).</p>
+          </div>
+          <div class="ledger-item">
+            <div class="ledger-num">04</div>
+            <div class="ledger-title" data-fr="Annexe Diff Liquid & CSS" data-de="Anhang: Liquid- & CSS-Diff">Annexe Diff Liquid & CSS</div>
+            <p class="ledger-desc" data-fr="Extraits correctifs (skip-link, :focus-visible, boutons variantes natifs, contraste CTA, attributs alt) prêts à être transmis au développeur ou à l'agence du client sur thème dupliqué." data-de="Konkrete Korrektur-Diffs (Skip-Link, :focus-visible, fokussierbare Varianten, CTA-Kontrast, Alt-Texte), direkt an den Entwickler oder die Agentur Ihres Kunden weiterreichbar.">Extraits correctifs (skip-link, :focus-visible, boutons variantes natifs, contraste CTA, attributs alt) prêts à être transmis au développeur ou à l'agence du client sur thème dupliqué.</p>
+          </div>
+        </div>
+
+        <div class="sample-links">
+          <a href="./samples/sample_whitelabel_fr.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-fr="Ouvrir la démo FR (Cabinet Exemple)" data-de="Demo FR öffnen (Cabinet Exemple)">Ouvrir la démo FR (Cabinet Exemple)</a>
+          <a href="./samples/sample_whitelabel_de.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-fr="Ouvrir la démo DE (Kanzlei Beispiel)" data-de="Demo DE öffnen (Kanzlei Beispiel)">Ouvrir la démo DE (Kanzlei Beispiel)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / TARIFS -->
+    <section id="tarifs" class="section">
+      <div class="container">
+        <p class="ed-label" data-fr="04 / TARIFICATION PARTENAIRE (HORS TAXES)" data-de="04 / PARTNER-KONDITIONEN (NETTO)">04 / TARIFICATION PARTENAIRE (HORS TAXES)</p>
+        <h2 class="ed-h2" data-fr="Deux formules lisibles, que vous refacturez librement." data-de="Zwei klare Modelle für Ihre eigene Weiterberechnung.">Deux formules lisibles, que vous refacturez librement.</h2>
+
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <div>
+              <div class="plan-eyebrow" data-fr="FORMULE 01 — SANS ENGAGEMENT" data-de="MODELL 01 — OHNE BINDUNG">FORMULE 01 — SANS ENGAGEMENT</div>
+              <h3 class="plan-name" data-fr="À la carte" data-de="Einzelabruf">À la carte</h3>
+              <div class="plan-price">29 EUR <span class="plan-unit" data-fr="/ audit marque blanche" data-de="/ White-Label-Audit">/ audit marque blanche</span></div>
+              <ul class="plan-list">
+                <li data-fr="Rapport HTML/PDF autonome à votre nom et vos couleurs" data-de="Eigenständiger HTML/PDF-Bericht in Ihrem Namen & Branding">Rapport HTML/PDF autonome à votre nom et vos couleurs</li>
+                <li data-fr="Vidéo de navigation clavier (.webm) + captures horodatées" data-de="Tastatur-Videobeweis (.webm) + zeitgestempelte Screenshots">Vidéo de navigation clavier (.webm) + captures horodatées</li>
+                <li data-fr="Séparation Thème Liquid vs Apps Tierces + tickets éditeurs" data-de="Trennung Theme Liquid vs. Dritt-Apps + App-Tickets">Séparation Thème Liquid vs Apps Tierces + tickets éditeurs</li>
+                <li data-fr="Patch critique Liquid/CSS prêt pour l'équipe web du client" data-de="Kritischer Liquid/CSS-Patch für das Kunden-Web-Team">Patch critique Liquid/CSS prêt pour l'équipe web du client</li>
+              </ul>
+            </div>
+            <a href="mailto:pierre@signalcraftapps.com?subject=Test%20audit%20marque%20blanche" class="btn btn-secondary" data-fr="Commencer par 1 test gratuit" data-de="Mit 1 kostenlosen Test starten">Commencer par 1 test gratuit</a>
+          </div>
+
+          <div class="plan-card is-featured">
+            <div>
+              <div class="plan-eyebrow" data-fr="FORMULE 02 — CABINETS & DPO MULTI-CLIENTS" data-de="MODELL 02 — KANZLEIEN & MEHRMANDANTEN">FORMULE 02 — CABINETS & DPO MULTI-CLIENTS</div>
+              <h3 class="plan-name" data-fr="Partenaire Cabinet" data-de="Kanzlei-Partner">Partenaire Cabinet</h3>
+              <div class="plan-price">99 EUR <span class="plan-unit" data-fr="/ mois" data-de="/ Monat">/ mois</span></div>
+              <ul class="plan-list">
+                <li data-fr="Jusqu'à 10 audits marque blanche par mois (FR ou DE)" data-de="Bis zu 10 White-Label-Audits pro Monat (DE oder FR)">Jusqu'à 10 audits marque blanche par mois (FR ou DE)</li>
+                <li data-fr="Gabarit fixe aux couleurs, nom et contact de votre cabinet" data-de="Feste Vorlage mit Ihrem Kanzleinamen, Kontakt & Akzentfarbe">Gabarit fixe aux couleurs, nom et contact de votre cabinet</li>
+                <li data-fr="Support technique sur les diffs Liquid/CSS avec le dev du client" data-de="Technischer Support zu den Liquid/CSS-Diffs für das Web-Team">Support technique sur les diffs Liquid/CSS avec le dev du client</li>
+                <li data-fr="Résiliation mensuelle simple par email" data-de="Monatlich einfach per E-Mail kündbar">Résiliation mensuelle simple par email</li>
+              </ul>
+            </div>
+            <a href="mailto:pierre@signalcraftapps.com?subject=Partenaire%20Cabinet%20Marque%20Blanche" class="btn btn-primary" data-fr="Tester sur un dossier client (gratuit)" data-de="An einem Kunden-Shop kostenlos testen">Tester sur un dossier client (gratuit)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / TEST GRATUIT -->
+    <section id="test-gratuit" class="cta-band">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <p class="ed-label" data-fr="05 / ESSAI RÉEL SANS ENGAGEMENT" data-de="05 / ECHTER PRAXISTEST OHNE VERPFLICHTUNG">05 / ESSAI RÉEL SANS ENGAGEMENT</p>
+            <h2 class="ed-h2" data-fr="Testez sur une boutique Shopify d'un de vos clients." data-de="Testen Sie an einem Shopify-Shop eines Ihrer Mandanten.">Testez sur une boutique Shopify d'un de vos clients.</h2>
+            <p class="prose" data-fr="Envoyez-moi l'URL d'une boutique Shopify (client ou prospect) ainsi que le nom et la couleur de votre cabinet. Je vous renvoie gratuitement le rapport marque blanche complet + la vidéo clavier sous 24 heures." data-de="Senden Sie mir die URL eines Shopify-Shops (Mandant oder Interessent) sowie Namen und Farbe Ihrer Kanzlei. Sie erhalten innerhalb von 24 Stunden kostenlos den fertigen White-Label-Bericht inklusive Tastatur-Video.">Envoyez-moi l'URL d'une boutique Shopify (client ou prospect) ainsi que le nom et la couleur de votre cabinet. Je vous renvoie gratuitement le rapport marque blanche complet + la vidéo clavier sous 24 heures.</p>
+          </div>
+          <div class="cta-right">
+            <a href="mailto:pierre@signalcraftapps.com?subject=Test%20audit%20marque%20blanche" class="btn btn-primary" data-fr="Envoyer une URL de test par email" data-de="Test-URL per E-Mail senden">Envoyer une URL de test par email</a>
+            <span class="hero-note">pierre@signalcraftapps.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <p class="footer-legal" data-fr="Cadre légal et méthodologique : nos livrables constituent une brique technique d'audit clavier, de preuve vidéo et de correctifs Liquid/CSS (critères techniques WCAG 2.2 AA) destinée à être intégrée dans votre propre mission de conseil. Ils ne constituent ni un conseil juridique, ni une promesse de conformité totale BFSG/RGAA/EAA, ni une immunité juridique." data-de="Rechtlicher und methodischer Hinweis: Unsere Leistungen sind ein technischer Baustein (Tastatur-Audit, Videobeweis, Liquid/CSS-Diffs nach technischen WCAG-2.2-AA-Kriterien) zur Einbindung in Ihre eigene Beratungsmission. Sie stellen keine Rechtsberatung, kein Versprechen einer 100-%-BFSG-/EAA-Konformität und keine rechtliche Haftungsfreistellung dar.">Cadre légal et méthodologique : nos livrables constituent une brique technique d'audit clavier, de preuve vidéo et de correctifs Liquid/CSS (critères techniques WCAG 2.2 AA) destinée à être intégrée dans votre propre mission de conseil. Ils ne constituent ni un conseil juridique, ni une promesse de conformité totale BFSG/RGAA/EAA, ni une immunité juridique.</p>
+      <div class="footer-contact">
+        <div>SignalCraft Partner Desk</div>
+        <div>pierre@signalcraftapps.com</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-set-lang]');
+      const nodes = document.querySelectorAll('[data-fr][data-de]');
+      const sampleLink = document.getElementById('hero-sample-link');
+      const heroCta = document.getElementById('hero-cta');
+
+      function applyLang(lang) {
+        document.documentElement.lang = lang;
+        document.title =
+          lang === 'de'
+            ? 'White-Label-Partnerprogramm — Shopify Tastatur-Audits für DSB & BFSG-Berater'
+            : 'Offre Partenaire Marque Blanche — Audit Clavier Shopify pour DPO & Consultants';
+
+        nodes.forEach((el) => {
+          const val = el.getAttribute('data-' + lang);
+          if (val !== null) el.textContent = val;
+        });
+
+        if (sampleLink) {
+          sampleLink.setAttribute(
+            'href',
+            lang === 'de' ? './samples/sample_whitelabel_de.html' : './samples/sample_whitelabel_fr.html'
+          );
+        }
+        if (heroCta) {
+          heroCta.setAttribute(
+            'href',
+            lang === 'de'
+              ? 'mailto:pierre@signalcraftapps.com?subject=Test%20White-Label-Audit'
+              : 'mailto:pierre@signalcraftapps.com?subject=Test%20audit%20marque%20blanche'
+          );
+        }
+
+        buttons.forEach((btn) => {
+          const active = btn.getAttribute('data-set-lang') === lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-set-lang');
+          if (lang === 'fr' || lang === 'de') applyLang(lang);
+        });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('lang') === 'de') {
+        applyLang('de');
+      }
+    })();
+  </script>
+</body>
+</html>

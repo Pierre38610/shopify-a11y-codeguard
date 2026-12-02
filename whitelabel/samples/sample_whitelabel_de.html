@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technisches Tastatur-Audit (WCAG 2.2 AA / BFSG) | homezie.de — Kanzlei Beispiel Datenschutz &amp; BFSG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF8F5;
+      --bg-linen: #F2EFE9;
+      --bg-surface: #FFFFFF;
+      --border-rule: #DED9CE;
+      --text-ink: #121211;
+      --text-muted: #57554F;
+      --accent: #1E3A2F;
+      --accent-hover: #172d25;
+      --danger: #7A1C1C;
+      --danger-bg: #FBEAEA;
+      --danger-border: #E5BDBD;
+      --warn: #8A5200;
+      --warn-bg: #FDF4E3;
+      --warn-border: #E8D0A0;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    /* Top Brand Bar */
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .brand-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text-ink);
+    }
+    .brand-contact {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .brand-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .print-btn {
+      appearance: none;
+      background: var(--accent);
+      color: #FAF8F5;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .print-btn:hover { background: var(--accent-hover); }
+    .print-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Asymmetric Editorial Header */
+    .report-header {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-rule);
+      align-items: end;
+    }
+    .eyebrow {
+      margin: 0 0 12px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 4vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--text-ink);
+    }
+    .header-url {
+      margin: 12px 0 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .header-url a {
+      color: var(--text-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .meta-box {
+      background: var(--bg-linen);
+      border: 1px solid var(--border-rule);
+      padding: 16px 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-rule);
+      padding: 4px 0;
+    }
+    .meta-row:last-child { border-bottom: none; }
+    .meta-k { color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .meta-v { color: var(--text-ink); font-weight: 500; text-align: right; }
+
+    .overlay-banner {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 3px solid var(--danger);
+      color: var(--danger);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Sections */
+    .section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border-rule);
+    }
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--text-ink);
+    }
+    .section-sub {
+      margin: 8px 0 0 0;
+      color: var(--text-muted);
+      max-width: 66ch;
+      font-size: 14px;
+    }
+
+    /* Executive Summary Grid */
+    .exec-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .score-card {
+      background: var(--accent);
+      color: #FAF8F5;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 2px;
+    }
+    .score-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+    .score-num {
+      font-family: var(--font-serif);
+      font-size: 64px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      margin: 12px 0 8px;
+    }
+    .score-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .kpi-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border-rule);
+      background: var(--bg-surface);
+    }
+    .kpi-cell {
+      padding: 16px;
+      border-right: 1px solid var(--border-rule);
+    }
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .kpi-lbl {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .split-box {
+      background: var(--bg-linen);
+      border: 1px solid var(--border-rule);
+      padding: 16px 20px;
+    }
+    .split-head {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .split-bar {
+      display: flex;
+      height: 10px;
+      width: 100%;
+      background: var(--border-rule);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .split-bar-theme { background: var(--accent); }
+    .split-bar-apps { background: var(--warn); }
+    .split-legend {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .split-legend strong { font-variant-numeric: tabular-nums; }
+    .split-note {
+      margin: 8px 0 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Visual Proofs */
+    .video-wrap {
+      margin-bottom: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rule);
+      padding: 16px;
+    }
+    .video-wrap video {
+      width: 100%;
+      max-width: 880px;
+      display: block;
+      background: #121211;
+      border: 1px solid var(--border-rule);
+    }
+    .video-caption {
+      margin: 10px 0 0 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .video-caption a { color: var(--text-ink); }
+    .video-print-only { display: none; }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .proof-card {
+      margin: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rule);
+    }
+    .proof-card img {
+      width: 100%;
+      display: block;
+    }
+    .proof-card figcaption {
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-linen);
+      border-top: 1px solid var(--border-rule);
+    }
+
+    /* Issues Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rule);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--bg-linen);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-rule);
+    }
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border-rule);
+      vertical-align: top;
+      font-size: 14px;
+    }
+    tr:last-child td { border-bottom: none; }
+    .issue-title { font-weight: 600; color: var(--text-ink); margin-bottom: 4px; }
+    .issue-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+    .selector-chip {
+      display: inline-block;
+      padding: 2px 6px;
+      background: var(--bg-linen);
+      border: 1px solid var(--border-rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-ink);
+      word-break: break-all;
+    }
+    .mono-cell {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .fix-cell { font-size: 13px; color: var(--text-ink); max-width: 300px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .sev-critical { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .sev-major { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .sev-minor { background: var(--bg-linen); color: var(--text-muted); border: 1px solid var(--border-rule); }
+    .badge-theme { background: #E9F1ED; color: var(--accent); border: 1px solid #C3D6CC; font-weight: 500; }
+    .badge-app { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); font-weight: 500; }
+
+    /* Diff & Tickets */
+    .diff-block, .ticket-block {
+      margin: 0;
+      padding: 18px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-rule);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .ticket-block { white-space: pre-wrap; margin-bottom: 12px; }
+    .diff-meta { display: block; color: var(--text-muted); font-weight: 600; }
+    .diff-add { display: block; background: #EDF5F0; color: #15422E; }
+    .diff-del { display: block; background: #FBEAEA; color: #7A1C1C; }
+    .diff-ctx { display: block; color: var(--text-ink); }
+
+    /* Footer */
+    .report-footer {
+      padding-top: 28px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .footer-meta {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-rule);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    @media (max-width: 860px) {
+      .report-header { grid-template-columns: 1fr; }
+      .exec-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #121211 !important;
+        font-size: 11pt;
+      }
+      .page-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+      .brand-actions, .print-btn, .video-wrap video, .video-caption {
+        display: none !important;
+      }
+      .video-print-only {
+        display: block !important;
+        font-family: var(--font-mono);
+        font-size: 9pt;
+        color: var(--text-muted);
+        padding: 8px 10px;
+        border: 1px solid var(--border-rule);
+      }
+      .section {
+        padding: 18px 0;
+      }
+      .score-card {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .proof-card, .split-box, .meta-box, tr, .diff-block {
+        break-inside: avoid;
+      }
+      .page-break-before {
+        page-break-before: always;
+        break-before: page;
+      }
+      a { text-decoration: none; color: #121211; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="brand-bar">
+      <div class="brand-identity">
+        <div class="brand-name">Kanzlei Beispiel Datenschutz &amp; BFSG</div>
+        <div class="brand-contact">Kanzlei-Kontakt: kontakt@kanzlei-beispiel.de</div>
+      </div>
+      <div class="brand-actions">
+        <button type="button" class="print-btn" onclick="window.print()">Als PDF drucken / speichern</button>
+      </div>
+    </div>
+
+    <header class="report-header">
+      <div>
+        <p class="eyebrow">00 / VERTRAULICHER PRÜFBERICHT — WCAG 2.2 AA</p>
+        <h1>homezie.de</h1>
+        <p class="header-url">Geprüfter Online-Shop : <a href="https://www.homezie.de/" target="_blank" rel="noopener noreferrer">https://www.homezie.de/</a></p>
+      </div>
+      <div class="meta-box">
+        <div class="meta-row"><span class="meta-k">Erstellt durch</span><span class="meta-v">Kanzlei Beispiel Datenschutz &amp; BFSG</span></div>
+        <div class="meta-row"><span class="meta-k">Prüfdatum</span><span class="meta-v">23.11.2026</span></div>
+        <div class="meta-row"><span class="meta-k">Protokoll-Hash</span><span class="meta-v">ffb1d076647090ae</span></div>
+        <div class="meta-row"><span class="meta-k">Erkanntes Overlay-Widget</span><span class="meta-v">Avada</span></div>
+      </div>
+    </header>
+
+    <div class="overlay-banner"><strong>Technischer Befund:</strong> Auf diesem Shop ist ein Overlay-Widget (<strong>Avada</strong>) aktiv. Dennoch bestehen im reinen Tastatur-Kaufprozess <strong>5 kritische Blockade(n)</strong> und <strong>6 wesentliche Mängel</strong> fort.</div>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">01 / Management-Zusammenfassung</h2>
+        <p class="section-sub">Kennzahlen der erkannten Tastatur-Barrieren sowie klare Trennung zwischen eigenem Shopify-Theme-Code (Liquid) und Drittanbieter-Apps.</p>
+      </div>
+      <div class="exec-grid">
+        <div class="score-card">
+          <div class="score-label">Technischer Tastatur-Index</div>
+          <div class="score-num">8</div>
+          <div class="score-sub">von 100 (gewichtet nach Schweregrad)</div>
+        </div>
+        <div class="kpi-panel">
+          <div class="kpi-strip">
+            <div class="kpi-cell"><div class="kpi-val">11</div><div class="kpi-lbl">Erkannte Befunde</div></div>
+            <div class="kpi-cell"><div class="kpi-val" style="color:var(--danger);">5</div><div class="kpi-lbl">Kritische Blockaden</div></div>
+            <div class="kpi-cell"><div class="kpi-val" style="color:var(--accent);">11</div><div class="kpi-lbl">Theme-Liquid-Code</div></div>
+            <div class="kpi-cell"><div class="kpi-val" style="color:var(--warn);">0</div><div class="kpi-lbl">Drittanbieter-Apps</div></div>
+          </div>
+          <div class="split-box">
+            <div class="split-head">Verteilung nach Zuständigkeit</div>
+            <div class="split-bar">
+              <div class="split-bar-theme" style="width:100%;"></div>
+              <div class="split-bar-apps" style="width:0%;"></div>
+            </div>
+            <div class="split-legend">
+              <span>Theme-Liquid-Code (direkt durch Ihr Web-Team behebbar) : <strong>11 (100%)</strong></span>
+              <span>Drittanbieter-Apps (Ticket beim App-Hersteller erforderlich) : <strong>0 (0%)</strong></span>
+            </div>
+            <p class="split-note">Durch diese Trennung lassen sich Theme-Fehler sofort beheben, ohne auf Updates externer App-Anbieter zu warten.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">02 / Visuelle Nachweise & Tastatur-Aufzeichnung</h2>
+      </div>
+      <div class="video-wrap">
+              <video controls preload="metadata" src="../../data/audits/homezie.de/proof_clip.webm"></video>
+              <p class="video-caption">Videoaufzeichnung der Tastaturnavigation (Tab / Shift+Tab / Esc): <a href="../../data/audits/homezie.de/proof_clip.webm" download>Videobeweis herunterladen (.webm)</a></p>
+              <p class="video-print-only">Videonachweis liegt der digitalen Akte bei (proof_clip.webm). In der Druckversion nicht abspielbar.</p>
+            </div>
+      <div class="proof-grid">
+      <figure class="proof-card">
+        <img src="../../data/audits/homezie.de/proof_screenshots/01_homepage_skip_focus.png" alt="Prüfnachweis Screenshot 01_homepage_skip_focus.png" />
+        <figcaption>01_homepage_skip_focus.png</figcaption>
+      </figure>
+
+      <figure class="proof-card">
+        <img src="../../data/audits/homezie.de/proof_screenshots/02_product_variants_cta.png" alt="Prüfnachweis Screenshot 02_product_variants_cta.png" />
+        <figcaption>02_product_variants_cta.png</figcaption>
+      </figure></div>
+    </section>
+
+    <section class="section page-break-before">
+      <div class="section-head">
+        <h2 class="section-title">03 / Detailauswertung WCAG 2.2 AA & Empfehlungen</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Schweregrad</th>
+              <th>Befund & DOM-Selektor</th>
+              <th>Quelle</th>
+              <th>WCAG-Kriterium</th>
+              <th>Technische Empfehlung</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+      <tr>
+        <td><span class="badge sev-major">WESENTLICH</span></td>
+        <td>
+          <div class="issue-title">Sprunglink „Zum Hauptinhalt“ (Skip-Link) fehlt oder ist unsichtbar</div>
+          <div class="issue-desc">Bei den ersten Tab-Schritten erscheint kein sichtbarer Link zum Überspringen der Hauptnavigation.</div>
+          <code class="selector-chip">body &gt; a:first-child</code>
+        </td>
+        <td><span class="badge badge-theme">Theme Liquid</span></td>
+        <td class="mono-cell">2.4.1 Bypass Blocks</td>
+        <td class="fix-cell">Einen bei :focus-visible sichtbaren Link .a11y-skip-link direkt nach &lt;body&gt; in layout/theme.liquid einfügen.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-critical">KRITISCH</span></td>
+        <td>
+          <div class="issue-title">Tastaturfokus unsichtbar bei 1 interaktiven Element(en)</div>
+          <div class="issue-desc">Bei der Navigation per Tab-Taste fehlt eine sichtbare Fokus-Markierung (outline/box-shadow), z. B. bei input.search-bar__input.</div>
+          <code class="selector-chip">input.search-bar__input</code>
+        </td>
+        <td><span class="badge badge-theme">Theme Liquid</span></td>
+        <td class="mono-cell">2.4.7 Focus Visible</td>
+        <td class="fix-cell">Eine kontrastreiche :focus-visible-Regel (mind. 2px solid) in assets/a11y-fixes.css ergänzen.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-major">WESENTLICH</span></td>
+        <td>
+          <div class="issue-title">1 Icon-Button(s) im Header ohne aria-label</div>
+          <div class="issue-desc">Schaltflächen (Suche, Warenkorb, Menü) enthalten nur ein SVG ohne zugänglichen Namen (button.search-bar__input-clear).</div>
+          <code class="selector-chip">button.search-bar__input-clear</code>
+        </td>
+        <td><span class="badge badge-theme">Theme Liquid</span></td>
+        <td class="mono-cell">4.1.2 Name, Role, Value</td>
+        <td class="fix-cell">Eindeutige aria-label-Attribute in sections/header.liquid ergänzen.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-critical">KRITISCH</span></td>
+        <td>
+          <div class="issue-title">Produktvarianten-Auswahl nicht per Tastatur fokussierbar (10)</div>
+          <div class="issue-desc">Größen-/Farboptionen nutzen &lt;div&gt;/&lt;span&gt; ohne tabindex oder natives &lt;button&gt;/&lt;input&gt;-Element.</div>
+          <code class="selector-chip">.kaching-bundles__swatch-dropdown</code>
+        </td>
+        <td><span class="badge badge-theme">Theme Liquid</span></td>
+        <td class="mono-cell">2.1.1 Keyboard</td>
+        <td class="fix-cell">Varianten-Elemente in snippets/product-variant-picker.liquid auf native &lt;button&gt; oder &lt;input type=&quot;radio&quot;&gt; umstellen.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-major">WESENTLICH</span></td>
+        <td>
+          <div class="issue-title">4 Produktbild(er) ohne beschreibenden Alt-Text</div>
+          <div class="issue-desc">Produktabbildungen besitzen ein leeres, fehlendes oder reines Dateinamen-alt-Attribut.</div>
+          <code class="selector-chip">main img</code>
+        </td>
+        <td><span class="badge badge-theme">Theme Liquid</span></td>
+        <td class="mono-cell">1.1.1 Non-text Content</td>
+        <td class="fix-cell">Beschreibende Alt-Texte in Shopify-Medien pflegen oder Fallback im Liquid-Template setzen.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-major">WESENTLICH</span></td>
+        <td>
+          <div class="issue-title">Unzureichender Farbkontrast beim „In den Warenkorb“-Button (3.17:1 &lt; 4.5:1)</div>
+          <div class="issue-desc">Der Textkontrast der primären Kauf-Schaltfläche unterschreitet den WCAG-AA-Mindestwert von 4.5:1.</div>
+          <code class="selector-chip">button</code>
+        </td>
+        <td><span class="badge badge-theme">Theme Liquid</span></td>
+        <td class="mono-cell">1.4.3 Contrast (Minimum)</td>
+        <td class="fix-cell">Vorder- und Hintergrundfarbe des CTA-Buttons in assets/a11y-fixes.css auf mindestens 4.5:1 anpassen.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-critical">KRITISCH</span></td>
+        <td>
+          <div class="issue-title">Unzulässiges ARIA-Attribut für die vorhandene Rolle</div>
+          <div class="issue-desc">Ein interaktives Element nutzt ein aria-*-Attribut, das für seine semantische Rolle nicht zulässig ist.</div>
+          <code class="selector-chip">.header__cart-icon</code>
+        </td>
+        <td><span class="badge badge-theme">Theme Liquid</span></td>
+        <td class="mono-cell">wcag2a, wcag412</td>
+        <td class="fix-cell">Ungültige ARIA-Attribute an „.header__cart-icon“ gemäß WAI-ARIA-Spezifikation korrigieren oder entfernen.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-major">WESENTLICH</span></td>
+        <td>
+          <div class="issue-title">Mindestkontrast (WCAG 2.2 AA) nicht eingehalten</div>
+          <div class="issue-desc">Das Kontrastverhältnis zwischen Text und Hintergrund unterschreitet den WCAG-AA-Grenzwert (4.5:1).</div>
+          <code class="selector-chip">.product-item__inventory</code>
+        </td>
+        <td><span class="badge badge-theme">Theme Liquid</span></td>
+        <td class="mono-cell">wcag2aa, wcag143</td>
+        <td class="fix-cell">Text- oder Hintergrundfarbe von „.product-item__inventory“ im Stylesheet auf mindestens 4.5:1 anheben.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-critical">KRITISCH</span></td>
+        <td>
+          <div class="issue-title">Bild ohne Alternativtext (alt-Attribut)</div>
+          <div class="issue-desc">Ein &lt;img&gt;-Element besitzt weder einen beschreibenden Alternativtext noch alt=&quot;&quot; für dekorative Grafiken.</div>
+          <code class="selector-chip">.footer__block-item--text.footer__block-item:nth-child(2) &gt; .payment-icon &gt; .HorizontalList__Item:nth-child(11) &gt; img[loading=&quot;lazy&quot;]</code>
+        </td>
+        <td><span class="badge badge-theme">Theme Liquid</span></td>
+        <td class="mono-cell">wcag2a, wcag111</td>
+        <td class="fix-cell">Aussagekräftiges alt-Attribut (oder alt=&quot;&quot; falls rein dekorativ) für „.footer__block-item--text.footer__block-item:nth-child(2) &gt; .payment-icon &gt; .HorizontalList__Item:nth-child(11) &gt; img[loading=&quot;lazy&quot;]“ im Liquid-Template ergänzen.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-critical">KRITISCH</span></td>
+        <td>
+          <div class="issue-title">Formularfeld ohne zugängliche Beschriftung</div>
+          <div class="issue-desc">Ein Eingabefeld ist weder über &lt;label for=&quot;...&quot;&gt; noch über aria-label benannt.</div>
+          <code class="selector-chip">#static-recently-viewed-products-10300896182600-1</code>
+        </td>
+        <td><span class="badge badge-theme">Theme Liquid</span></td>
+        <td class="mono-cell">wcag2a, wcag412</td>
+        <td class="fix-cell">Eindeutiges &lt;label&gt; oder aria-label für „#static-recently-viewed-products-10300896182600-1“ im Formular-Template ergänzen.</td>
+      </tr>
+
+      <tr>
+        <td><span class="badge sev-major">WESENTLICH</span></td>
+        <td>
+          <div class="issue-title">Link ohne zugänglichen Linktext</div>
+          <div class="issue-desc">Ein &lt;a&gt;-Element enthält weder sichtbaren Text noch ein aria-label für Screenreader.</div>
+          <code class="selector-chip">.product-item__reviews-badge</code>
+        </td>
+        <td><span class="badge badge-theme">Theme Liquid</span></td>
+        <td class="mono-cell">wcag2a, wcag244</td>
+        <td class="fix-cell">Sichtbaren Text, .visually-hidden-Span oder aria-label für „.product-item__reviews-badge“ ergänzen.</td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    
+
+    <section class="section page-break-before">
+      <div class="section-head">
+        <h2 class="section-title">Anhang / Liquid- & CSS-Diff für das Web-Team des Kunden</h2>
+        <p class="section-sub">Technische Korrekturvorschläge für die erkannten Selektoren im Shopify-Theme. Vor der Veröffentlichung stets auf einer Theme-Kopie testen.</p>
+      </div>
+      <pre class="diff-block"><span class="diff-meta">--- a/layout/theme.liquid</span>
+<span class="diff-meta">+++ b/layout/theme.liquid</span>
+<span class="diff-meta">@@ -18,4 +18,7 @@</span>
+<span class="diff-ctx">   &lt;body class=&quot;gradient&quot;&gt;</span>
+<span class="diff-add">+    &lt;a class=&quot;a11y-skip-link&quot; href=&quot;#MainContent&quot;&gt;</span>
+<span class="diff-add">+      Zum Hauptinhalt springen</span>
+<span class="diff-add">+    &lt;/a&gt;</span>
+<span class="diff-ctx">     {% sections 'header-group' %}</span>
+<span class="diff-ctx"></span>
+<span class="diff-meta">--- a/assets/a11y-fixes.css</span>
+<span class="diff-meta">+++ b/assets/a11y-fixes.css</span>
+<span class="diff-meta">@@ -1,3 +1,28 @@</span>
+<span class="diff-add">+.a11y-skip-link {</span>
+<span class="diff-add">+  position: absolute;</span>
+<span class="diff-add">+  left: -9999px;</span>
+<span class="diff-add">+  top: 8px;</span>
+<span class="diff-add">+  z-index: 9999;</span>
+<span class="diff-add">+  padding: 10px 16px;</span>
+<span class="diff-add">+  background: #121211;</span>
+<span class="diff-add">+  color: #FAF8F5;</span>
+<span class="diff-add">+  text-decoration: underline;</span>
+<span class="diff-add">+}</span>
+<span class="diff-add">+.a11y-skip-link:focus-visible {</span>
+<span class="diff-add">+  left: 12px;</span>
+<span class="diff-add">+}</span>
+<span class="diff-add">+input.search-bar__input:focus-visible,</span>
+<span class="diff-ctx">a:focus-visible,</span>
+<span class="diff-add">+button:focus-visible,</span>
+<span class="diff-add">+input:focus-visible,</span>
+<span class="diff-add">+select:focus-visible,</span>
+<span class="diff-add">+summary:focus-visible {</span>
+<span class="diff-add">+  outline: 2px solid #121211 !important;</span>
+<span class="diff-add">+  outline-offset: 2px !important;</span>
+<span class="diff-add">+}</span>
+<span class="diff-add">+/* Mindestkontrast &gt;= 4.5:1 für Kauf-CTA */</span>
+<span class="diff-add">+button[type=&quot;submit&quot;][name=&quot;add&quot;],</span>
+<span class="diff-add">+.product-form__submit {</span>
+<span class="diff-add">+  background-color: #121211 !important;</span>
+<span class="diff-add">+  color: #FFFFFF !important;</span>
+<span class="diff-add">+}</span>
+<span class="diff-ctx"></span>
+<span class="diff-meta">--- a/sections/header.liquid</span>
+<span class="diff-meta">+++ b/sections/header.liquid</span>
+<span class="diff-meta">@@ -74,3 +74,3 @@</span>
+<span class="diff-del">-  &lt;button type=&quot;button&quot; class=&quot;search-bar__input-clear&quot;&gt;</span>
+<span class="diff-add">+  &lt;button type=&quot;button&quot; class=&quot;search-bar__input-clear&quot; aria-label=&quot;Suche leeren&quot;&gt;</span>
+<span class="diff-ctx">     {% render 'icon-close' %}</span>
+<span class="diff-ctx">   &lt;/button&gt;</span>
+<span class="diff-ctx"></span>
+<span class="diff-meta">--- a/snippets/product-variant-picker.liquid</span>
+<span class="diff-meta">+++ b/snippets/product-variant-picker.liquid</span>
+<span class="diff-meta">@@ -42,4 +42,7 @@</span>
+<span class="diff-del">-  &lt;div class=&quot;swatch-option&quot; data-value=&quot;{{ value | escape }}&quot;&gt;</span>
+<span class="diff-del">-    {{ value }}</span>
+<span class="diff-del">-  &lt;/div&gt;</span>
+<span class="diff-add">+  &lt;button type=&quot;button&quot;</span>
+<span class="diff-add">+          class=&quot;swatch-option&quot;</span>
+<span class="diff-add">+          data-value=&quot;{{ value | escape }}&quot;</span>
+<span class="diff-add">+          aria-pressed=&quot;{% if option.selected_value == value %}true{% else %}false{% endif %}&quot;&gt;</span>
+<span class="diff-add">+    {{ value }}</span>
+<span class="diff-add">+  &lt;/button&gt;</span>
+<span class="diff-ctx"></span>
+<span class="diff-meta">--- a/snippets/card-product.liquid</span>
+<span class="diff-meta">+++ b/snippets/card-product.liquid</span>
+<span class="diff-meta">@@ -28,3 +28,3 @@</span>
+<span class="diff-del">-  &lt;img src=&quot;{{ featured_media | image_url: width: 800 }}&quot; loading=&quot;lazy&quot;&gt;</span>
+<span class="diff-add">+  &lt;img src=&quot;{{ featured_media | image_url: width: 800 }}&quot;</span>
+<span class="diff-add">+       alt=&quot;{{ featured_media.alt | default: card_product.title | escape }}&quot;</span>
+<span class="diff-add">+       loading=&quot;lazy&quot;&gt;</span></pre>
+    </section>
+
+    <footer class="report-footer">
+      <div><strong>Methodischer Hinweis und Abgrenzung:</strong> Dieser technische Bericht wurde erstellt von Kanzlei Beispiel Datenschutz &amp; BFSG (kontakt@kanzlei-beispiel.de). Er dokumentiert eine automatisierte Prüfung der Tastaturnavigation und DOM-Struktur nach technischen WCAG-2.2-AA-Kriterien. Er dient als technischer Baustein im Rahmen einer Beratungsmission, stellt jedoch keine Garantie einer vollständigen BFSG-/EAA-Rechtskonformität dar und ersetzt keine manuelle Prüfung redaktioneller Inhalte.</div>
+      <div class="footer-meta">
+        <span>Vertraulicher Prüfbericht für homezie.de</span>
+        <span>Kanzlei Beispiel Datenschutz &amp; BFSG — kontakt@kanzlei-beispiel.de</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
